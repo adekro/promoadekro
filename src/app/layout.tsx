@@ -118,7 +118,7 @@ export default function RootLayout({
                 <Image
                   alt="Adekro Software Solutions"
                   className="brand-logo"
-                  height={186}
+                  height={100}
                   priority
                   src="/logo.png"
                   width={180}
