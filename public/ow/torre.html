@@ -12,7 +12,7 @@
   body.buio { background: #000; color: #555; }
   body.buio main > * { display: none; }
   body.buio main > #oscuro { display: block; }
-  main { padding: 20px; max-width: 420px; }
+  main { box-sizing: border-box; width: 100%; padding: 20px; max-width: 420px; }
   #oscuro { display: none; }
   button { margin: 6px; padding: 14px 20px; font: inherit; font-size: 1.05rem; color: #0d1020;
            background: #f0a64a; border: 2px solid #f0a64a; border-radius: 4px; }
@@ -25,56 +25,92 @@
   .nota { font-size: .85rem; opacity: .75; }
   #esito { min-height: 3em; font-size: 1.15rem; }
   [hidden] { display: none !important; }
+  canvas { background: #05060f; border-radius: 50%; }
 </style>
 </head>
 <body>
 <main>
 <p id="oscuro">Buio.</p>
 <h1>Il santuario</h1>
-<p>La tua mano</p>
-<button type="button" id="mano" aria-pressed="false">Appoggiata al santuario</button>
-<p>Dove si trova il santuario</p>
-<div>
-  <button type="button" class="polo" aria-pressed="false" data-polo="nord">Polo nord</button>
-  <button type="button" class="polo" aria-pressed="false" data-polo="equatore">Equatore</button>
-  <button type="button" class="polo" aria-pressed="true" data-polo="sud">Polo sud</button>
-</div>
+<p>La finestra sul cielo</p>
+<canvas id="cielo" width="260" height="260" role="img" aria-label="Stelle in movimento"></canvas>
+<p><button type="button" id="mano" aria-pressed="false">Appoggia la mano al santuario</button></p>
 <p id="esito" aria-live="polite"></p>
 <p class="nota">La luce segue il segnale del telefono: senza connessione è buio. Non ricaricare la pagina.</p>
 </main>
 <script>
 const $ = id => document.getElementById(id);
 const CIELI = ['i Gemelli', 'Focolare', 'Vuoto Fragile', 'Profondo Gigante', 'Rovo Oscuro'];
-let mano = false, polo = 'sud', tentativi = 0, finito = false, spento = false;
+const POSIZIONI = ['nord', 'sud', 'lato', 'obliquo'];
+let mano = false, finito = false, spento = false, sacco = [], dove;
 
-$('mano').onclick = () => { mano = !mano; $('mano').setAttribute('aria-pressed', mano); };
-for (const b of document.querySelectorAll('.polo')) {
-  b.onclick = () => {
-    polo = b.dataset.polo;
-    document.querySelectorAll('.polo').forEach(x => x.setAttribute('aria-pressed', x === b));
-  };
+try { ({ sacco, dove } = JSON.parse(localStorage.getItem('santuario')) || { sacco: [] }); } catch (e) {}
+
+function ricorda() {
+  try { localStorage.setItem('santuario', JSON.stringify({ sacco, dove })); } catch (e) {}
 }
+
+function sposta() {
+  if (!sacco.length) sacco = POSIZIONI.filter(p => p !== dove).sort(() => Math.random() - 0.5);
+  dove = sacco.pop();
+  ricorda();
+}
+if (!dove) { dove = 'lato'; ricorda(); }
+
+const tela = $('cielo').getContext('2d');
+const stelle = Array.from({ length: 45 }, () => ({
+  r: 12 + Math.random() * 115, a: Math.random() * Math.PI * 2, x: Math.random() * 260, y: Math.random() * 260,
+}));
+
+// Ogni stella lascia una scia che mostra il verso: la testa è più luminosa.
+function disegna(ms) {
+  const t = ms / 1000;
+  tela.clearRect(0, 0, 260, 260);
+  for (const s of stelle) {
+    for (let i = 8; i >= 0; i--) {
+      const q = t - i * 0.12;
+      let x, y;
+      if (dove === 'nord' || dove === 'sud') {
+        // sullo schermo l'angolo che cresce gira in senso orario
+        const a = s.a + (dove === 'nord' ? -0.45 : 0.45) * q;
+        x = 130 + s.r * Math.cos(a);
+        y = 130 + s.r * Math.sin(a);
+      } else {
+        x = (((s.x + 35 * q) % 260) + 260) % 260;
+        y = dove === 'lato' ? s.y : (((s.y + 25 * q) % 260) + 260) % 260;
+      }
+      tela.fillStyle = `rgba(243, 234, 216, ${1 - i / 9})`;
+      tela.fillRect(x, y, i ? 1.5 : 3, i ? 1.5 : 3);
+    }
+  }
+  requestAnimationFrame(disegna);
+}
+requestAnimationFrame(disegna);
+
+$('mano').onclick = () => {
+  mano = !mano;
+  $('mano').setAttribute('aria-pressed', mano);
+  $('mano').textContent = mano ? 'La tua mano è sul santuario' : 'Appoggia la mano al santuario';
+};
 
 window.addEventListener('offline', () => { spento = true; document.body.classList.add('buio'); });
 window.addEventListener('online', () => {
   document.body.classList.remove('buio');
   if (!spento || finito) return;
   spento = false;
-  if (!mano) {
+  if (mano && dove === 'nord') {
     finito = true;
-    $('esito').textContent = 'La luna si è spostata senza di te. Avanza di 2 e usa di nuovo l\'Individuatore.';
+    sacco = [];
+    dove = 'lato';
+    ricorda();
+    $('esito').textContent = 'Nel cielo non c\'è nessun pianeta. Avanza di 1 e pesca la carta 806.';
     return;
   }
-  const cielo = CIELI[Math.floor(Math.random() * CIELI.length)];
-  if (polo === 'nord') {
-    tentativi++;
-    if (tentativi >= 3 || Math.random() < 0.34) {
-      finito = true;
-      $('esito').textContent = 'Nel cielo non c\'è nessun pianeta. Pesca la carta 806.';
-      return;
-    }
-  }
-  $('esito').textContent = 'Ti sei spostato con la luna: ora sei vicino a ' + cielo + '. Avanza di 1.';
+  const eraMano = mano;
+  sposta();
+  $('esito').textContent = eraMano
+    ? 'Ti sei spostato con la luna: ora sei vicino a ' + CIELI[Math.floor(Math.random() * CIELI.length)] + '. Avanza di 1.'
+    : 'Qualcosa è cambiato fuori dalla finestra. Avanza di 1.';
 });
 </script>
 </body>

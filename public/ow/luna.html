@@ -12,7 +12,7 @@
   body.buio { background: #000; color: #555; }
   body.buio main > * { display: none; }
   body.buio main > #oscuro { display: block; }
-  main { padding: 20px; max-width: 420px; }
+  main { box-sizing: border-box; width: 100%; padding: 20px; max-width: 420px; }
   #oscuro { display: none; }
   button { margin: 6px; padding: 14px 20px; font: inherit; font-size: 1.05rem; color: #0d1020;
            background: #f0a64a; border: 2px solid #f0a64a; border-radius: 4px; }
@@ -43,10 +43,17 @@ const $ = id => document.getElementById(id);
 const CIELI = [['i Gemelli', 820], ['Focolare', 821], ['Vuoto Fragile', 822],
                 ['Profondo Gigante', 823], ['Rovo Oscuro', 824]];
 let sacco = [], ora, timer, sparita = false;
+// La pagina ricorda l'ultimo cielo: inquadrare di nuovo il codice non lo cambia.
+const ricorda = () => { try { localStorage.setItem('luna', JSON.stringify({ sacco, ora })); } catch (e) {} };
 
 function sposta() {
-  if (!sacco.length) sacco = CIELI.filter(c => c !== ora).sort(() => Math.random() - 0.5);
+  if (!sacco.length) sacco = CIELI.filter(c => !ora || c[1] !== ora[1]).sort(() => Math.random() - 0.5);
   ora = sacco.pop();
+  ricorda();
+  mostra();
+}
+
+function mostra() {
   sparita = false;
   $('dove').textContent = 'La luna è vicino a: ' + ora[0];
   $('luna').style.visibility = 'visible';
@@ -86,10 +93,12 @@ for (const fine of ['pointerup', 'pointercancel', 'pointerleave']) {
   });
 }
 foto.addEventListener('contextmenu', e => e.preventDefault());
+let salvato = null;
+try { salvato = JSON.parse(localStorage.getItem('luna')); } catch (e) {}
 
 window.addEventListener('offline', () => document.body.classList.add('buio'));
 window.addEventListener('online', () => { document.body.classList.remove('buio'); sposta(); $('esito').textContent = 'Il cielo è cambiato. Avanza il segnalino di 1.'; });
-sposta();
+if (salvato && salvato.ora) { ({ sacco, ora } = salvato); mostra(); } else { sposta(); }
 </script>
 </body>
 </html>
