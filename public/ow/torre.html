@@ -40,7 +40,6 @@
 </main>
 <script>
 const $ = id => document.getElementById(id);
-const CIELI = ['i Gemelli', 'Focolare', 'Vuoto Fragile', 'Profondo Gigante', 'Rovo Oscuro'];
 const POSIZIONI = ['nord', 'sud', 'lato', 'obliquo'];
 let mano = false, finito = false, spento = false, sacco = [], dove;
 
@@ -106,11 +105,14 @@ window.addEventListener('online', () => {
     $('esito').textContent = 'Nel cielo non c\'è nessun pianeta. Avanza di 1 e pesca la carta 806.';
     return;
   }
-  const eraMano = mano;
+  if (mano) {
+    finito = true;
+    sposta();
+    $('esito').textContent = 'La luna ti trascina e ti sbalza via. Avanza di 2 e usa di nuovo l\'Individuatore.';
+    return;
+  }
   sposta();
-  $('esito').textContent = eraMano
-    ? 'Ti sei spostato con la luna: ora sei vicino a ' + CIELI[Math.floor(Math.random() * CIELI.length)] + '. Avanza di 1.'
-    : 'Qualcosa è cambiato fuori dalla finestra. Avanza di 1.';
+  $('esito').textContent = 'Qualcosa è cambiato fuori dalla finestra. Avanza di 1.';
 });
 </script>
 </body>

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tavolo di prova</title>
+<link rel="stylesheet" href="carta.css">
+<style>
+  body { margin: 0; background: #1b1f2e; color: #f3ead8; }
+  header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px; background: #0d1020; }
+  button, input { font: inherit; font-size: 15px; padding: 6px 12px; border-radius: 4px; border: 1px solid #f0a64a; }
+  button { background: transparent; color: #f3ead8; cursor: pointer; }
+  button:disabled { opacity: .35; cursor: default; }
+  button.pieno { background: #f0a64a; color: #0d1020; }
+  input { width: 90px; background: #fff; color: #000; }
+  #mosse { min-width: 130px; text-align: center; font-size: 20px; }
+  main { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 16px; padding: 16px; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+  .carta a { color: #8a4b00; cursor: pointer; text-decoration: underline; }
+  h2 { font-size: 16px; margin: 16px 0 6px; }
+  #mano button { margin: 0 6px 6px 0; }
+  textarea { width: 100%; box-sizing: border-box; height: 130px; font: 14px Georgia, serif; }
+  iframe { width: 100%; border: 0; background: #fff; border-radius: 6px; }
+  #telefono { max-width: 420px; height: 640px; background: #0d1020; }
+  #mappa { height: 640px; }
+  #registro { font-size: 13px; opacity: .8; max-height: 160px; overflow: auto; white-space: pre-line; }
+  #accesso { max-width: 320px; margin: 20vh auto; padding: 16px; text-align: center; }
+  #accesso input { display: block; width: 100%; box-sizing: border-box; margin: 10px 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<form id="accesso" hidden>
+  <label for="parola">Parola d'accesso</label>
+  <input id="parola" type="password" autocomplete="off">
+  <button class="pieno">Entra</button>
+  <p id="errore" role="alert"></p>
+</form>
+<div id="gioco" hidden>
+<header>
+  <button type="button" data-mosse="-1" aria-label="Una mossa in meno">−</button>
+  <strong id="mosse" aria-live="polite"></strong>
+  <button type="button" data-mosse="1">+1</button>
+  <button type="button" data-mosse="2">+2</button>
+  <button type="button" data-mosse="3">+3</button>
+  <button type="button" id="azzera">Segnalino a 0</button>
+  <form id="pesca"><input id="codice" aria-label="Codice della carta" placeholder="Codice" autocomplete="off">
+    <button class="pieno">Pesca</button></form>
+  <button type="button" id="apri-mappa" disabled>Mappa</button>
+  <button type="button" id="nuova">Nuova partita</button>
+</header>
+<main>
+  <section>
+    <div id="carta" aria-live="polite"></div>
+    <p><button type="button" id="tieni" hidden>Tieni questa carta</button></p>
+  </section>
+  <section>
+    <div id="vista-mappa" hidden>
+      <h2>Mappa (clicca un numero per pescare; le mosse le conti tu)</h2>
+      <iframe id="mappa" src="plancia.html" title="Mappa"></iframe>
+    </div>
+    <div id="vista-telefono" hidden>
+      <h2>Telefono</h2>
+      <p><button type="button" id="aereo">Modalità aereo (buio e ritorno)</button>
+         <button type="button" id="chiudi-telefono">Chiudi</button></p>
+      <iframe id="telefono" title="Telefono"></iframe>
+    </div>
+    <h2>Le tue carte</h2>
+    <div id="mano"></div>
+    <button type="button" id="restituisci">Restituisci gli Oggetti</button>
+    <h2>Appunti</h2>
+    <textarea id="appunti" aria-label="Appunti"></textarea>
+    <h2>Registro</h2>
+    <div id="registro"></div>
+  </section>
+</main>
+</div>
+<script>
+const CODICI = ["P1", "P2", "P3", "908", "910", "P4", "100", "101", "102", "103", "104", "120", "105", "106", "107", "108", "109", "113", "110", "111", "112", "132", "115", "116", "117", "S1", "F1", "F2", "F3", "F4", "200", "201", "202", "203", "210", "214", "220", "221", "224", "230", "231", "234", "235", "236", "237", "240", "245", "247", "248", "250", "251", "252", "253", "254", "255", "256", "257", "270", "271", "272", "273", "280", "281", "282", "283", "284", "285", "286", "287", "288", "289", "290", "291", "260", "261", "262", "292", "293", "S2", "S3", "907", "909", "F5", "F6", "F7", "F8", "F9", "300", "301", "302", "303", "310", "314", "320", "321", "330", "340", "360", "350", "370", "371", "372", "380", "S4", "S5", "S6", "S7", "F10", "F11", "F12", "F13", "400", "403", "405", "410", "414", "420", "424", "430", "434", "440", "450", "451", "455", "460", "480", "S12", "S8", "S9", "F14", "F15", "F16", "F17", "500", "505", "510", "511", "512", "530", "540", "550", "570", "575", "C368", "C386", "C638", "C683", "C863", "C826", "C832", "C936", "S10", "S11", "F18", "F19", "600", "601", "602", "610", "620", "640", "650", "660", "670", "F20", "F21", "F22", "700", "710", "720", "730", "F23", "F24", "F25", "820", "821", "822", "823", "824", "806", "810", "811", "812", "813", "814", "815", "F26", "F27", "F28", "C836", "C837", "C838", "C839", "C841", "C842", "C843", "C844", "C845", "C846", "C850", "C860", "C861", "C862", "C870", "C871", "901", "902", "903", "904", "905", "906"];
+const OGGETTI = ['909'];
+const CHIAVE = 'owtest';
+const $ = id => document.getElementById(id);
+const nuovoStato = () => ({ mosse: 0, mano: [], appunti: '', registro: [], carta: 'P1', mappa: false });
+let stato = nuovoStato();
+try { stato = Object.assign(stato, JSON.parse(localStorage.getItem(CHIAVE))); } catch (e) {}
+
+const salva = () => { try { localStorage.setItem(CHIAVE, JSON.stringify(stato)); } catch (e) {} };
+const daTenere = c => /^(F|S)\d+$/.test(c) || /^9\d\d$/.test(c);
+const fase = m => m <= 6 ? 'I' : m <= 12 ? 'II' : m <= 18 ? 'III' : 'IV';
+
+function aggiorna() {
+  $('mosse').textContent = stato.mosse > 22 ? stato.mosse + ' · oltre la 22' : 'Mossa ' + stato.mosse + ' · ' + fase(stato.mosse);
+  $('mano').replaceChildren(...stato.mano.map(c => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = c;
+    b.onclick = () => pesca(c);
+    return b;
+  }));
+  $('apri-mappa').disabled = !stato.mappa;
+  for (const e of document.querySelectorAll('[data-mosse], #mosse, #azzera, #apri-mappa, #restituisci')) e.hidden = !stato.mappa;
+  $('tieni').hidden = !daTenere(stato.carta) || stato.mano.includes(stato.carta);
+  $('registro').textContent = stato.registro.slice().reverse().join('\n');
+  salva();
+}
+
+// I numeri citati dopo «pesca», «carta», «Scoperta» e «Frammento» diventano cliccabili.
+const RIMANDO = /((?:pesca(?:re)?(?: la carta| anche| le carte| la)?|carta|carte|Scoperta|Frammento)\s+)(C\d{3}|[FSP]\d{1,2}|\d{3})/gi;
+
+function collega(nodo) {
+  const testi = [];
+  const cammina = document.createTreeWalker(nodo, NodeFilter.SHOW_TEXT);
+  while (cammina.nextNode()) testi.push(cammina.currentNode);
+  for (const t of testi) {
+    if (t.parentElement.closest('svg')) continue;
+    const parti = t.textContent.split(RIMANDO);
+    if (parti.length === 1) continue;
+    const nuovi = [];
+    for (let i = 0; i < parti.length; i += 3) {
+      nuovi.push(parti[i]);
+      if (i + 2 < parti.length) {
+        const a = document.createElement('a');
+        const codice = parti[i + 2];
+        a.textContent = codice;
+        a.onclick = () => pesca(codice);
+        nuovi.push(parti[i + 1], a);
+      }
+    }
+    t.replaceWith(...nuovi);
+  }
+}
+
+async function pesca(richiesto, registra = true) {
+  const codice = richiesto.trim().toUpperCase();
+  if (!CODICI.includes(codice)) {
+    $('carta').innerHTML = '<article class="carta"><p>La carta ' + codice.replace(/[<>&]/g, '') + ' non esiste.</p></article>';
+    $('tieni').hidden = true;
+    return;
+  }
+  const testo = await (await fetch('carte/' + codice + '.html')).text();
+  const carta = new DOMParser().parseFromString(testo, 'text/html').querySelector('.carta');
+  collega(carta);
+  const pagina = carta.querySelector('[data-pagina]');
+  if (pagina) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = 'Inquadra il codice';
+    b.style.cssText = 'color:#000;border-color:#000';
+    b.onclick = () => apriTelefono(pagina.dataset.pagina);
+    carta.append(b);
+  }
+  $('carta').replaceChildren(carta);
+  stato.carta = codice;
+  if (codice === '910') stato.mappa = true;
+  if (registra) stato.registro.push('mossa ' + stato.mosse + ': ' + codice);
+  aggiorna();
+}
+
+function apriTelefono(pagina) {
+  $('telefono').src = '../' + pagina + '.html';
+  $('vista-telefono').hidden = false;
+  $('vista-telefono').scrollIntoView({ behavior: 'smooth' });
+}
+
+$('aereo').onclick = () => {
+  const finestra = $('telefono').contentWindow;
+  $('aereo').disabled = true;
+  finestra.dispatchEvent(new finestra.Event('offline'));
+  setTimeout(() => {
+    finestra.dispatchEvent(new finestra.Event('online'));
+    $('aereo').disabled = false;
+  }, 1500);
+};
+$('chiudi-telefono').onclick = () => { $('vista-telefono').hidden = true; $('telefono').src = 'about:blank'; };
+
+$('pesca').onsubmit = e => { e.preventDefault(); if ($('codice').value.trim()) pesca($('codice').value); $('codice').value = ''; };
+for (const b of document.querySelectorAll('[data-mosse]')) {
+  b.onclick = () => { stato.mosse = Math.max(0, stato.mosse + Number(b.dataset.mosse)); aggiorna(); };
+}
+$('azzera').onclick = () => { stato.mosse = 0; stato.registro.push('--- segnalino a 0 ---'); aggiorna(); };
+$('tieni').onclick = () => { stato.mano.push(stato.carta); aggiorna(); };
+$('restituisci').onclick = () => { stato.mano = stato.mano.filter(c => !OGGETTI.includes(c)); aggiorna(); };
+$('appunti').oninput = () => { stato.appunti = $('appunti').value; salva(); };
+$('apri-mappa').onclick = () => { $('vista-mappa').hidden = !$('vista-mappa').hidden; adattaMappa(); };
+$('nuova').onclick = () => {
+  if (!confirm('Cancellare la partita in corso?')) return;
+  for (const k of [CHIAVE, 'luna', 'santuario']) localStorage.removeItem(k);
+  location.reload();
+};
+
+function adattaMappa() {
+  const doc = $('mappa').contentDocument;
+  if (!doc || !doc.body || $('vista-mappa').hidden) return;
+  doc.body.style.zoom = Math.min(1, $('mappa').clientWidth / 1560);
+  for (const cella of doc.querySelectorAll('td')) {
+    const numero = cella.textContent.trim();
+    if (/^\d{3}$/.test(numero)) {
+      cella.style.cursor = 'pointer';
+      cella.onclick = () => pesca(numero);
+    }
+  }
+}
+$('mappa').onload = adattaMappa;
+window.onresize = adattaMappa;
+
+// Blocco solo di facciata: la parola è leggibile nel sorgente e i file restano raggiungibili.
+function entra() {
+  $('accesso').hidden = true;
+  $('gioco').hidden = false;
+  $('appunti').value = stato.appunti;
+  pesca(stato.carta, false);
+}
+$('accesso').onsubmit = e => {
+  e.preventDefault();
+  if ($('parola').value.trim() !== '12q') { $('errore').textContent = 'Parola errata.'; return; }
+  sessionStorage.setItem('owtest', 'ok');
+  entra();
+};
+if (sessionStorage.getItem('owtest') === 'ok') entra(); else $('accesso').hidden = false;
+</script>
+</body>
+</html>
