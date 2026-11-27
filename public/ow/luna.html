@@ -74,7 +74,7 @@ $('avvicina').onclick = () => {
   sparita = true;
   $('luna').style.visibility = 'hidden';
   $('foto').hidden = true;
-  $('esito').textContent = 'La nebbia ti avvolge e la luna è sparita. Avanza il segnalino di 2, poi fai buio per ritrovarla.';
+  $('esito').textContent = 'La nebbia ti avvolge e la luna è sparita. Avanza il segnalino tempo di 2, poi fai buio per ritrovarla.';
   $('scatta').hidden = $('avvicina').hidden = true;
 };
 
@@ -97,7 +97,7 @@ let salvato = null;
 try { salvato = JSON.parse(localStorage.getItem('luna')); } catch (e) {}
 
 window.addEventListener('offline', () => document.body.classList.add('buio'));
-window.addEventListener('online', () => { document.body.classList.remove('buio'); sposta(); $('esito').textContent = 'Il cielo è cambiato. Avanza il segnalino di 1.'; });
+window.addEventListener('online', () => { document.body.classList.remove('buio'); sposta(); $('esito').textContent = 'Il cielo è cambiato. Avanza il segnalino tempo di 1.'; });
 if (salvato && salvato.ora) { ({ sacco, ora } = salvato); mostra(); } else { sposta(); }
 </script>
 </body>
