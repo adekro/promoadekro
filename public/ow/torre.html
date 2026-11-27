@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Il santuario</title>
+<style>
+  html { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0d1020; color: #f3ead8;
+         font-family: Georgia, serif; text-align: center; -webkit-user-select: none; user-select: none; }
+  body.buio { background: #000; color: #555; }
+  body.buio main > * { display: none; }
+  body.buio main > #oscuro { display: block; }
+  main { padding: 20px; max-width: 420px; }
+  #oscuro { display: none; }
+  button { margin: 6px; padding: 14px 20px; font: inherit; font-size: 1.05rem; color: #0d1020;
+           background: #f0a64a; border: 2px solid #f0a64a; border-radius: 4px; }
+  button[aria-pressed="false"] { background: transparent; color: #f3ead8; }
+  .luna { width: 140px; height: 140px; margin: 16px auto; border-radius: 50%;
+          background: radial-gradient(circle at 35% 35%, #cfd3dc, #6b6f80 60%, #2a2d3a); }
+  #foto { width: 120px; margin: 12px auto; padding: 8px 8px 24px; background: #f3ead8; touch-action: none;
+          -webkit-touch-callout: none; }
+  #foto .luna { width: 100px; height: 100px; margin: 0 auto; pointer-events: none; }
+  .nota { font-size: .85rem; opacity: .75; }
+  #esito { min-height: 3em; font-size: 1.15rem; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+<p id="oscuro">Buio.</p>
+<h1>Il santuario</h1>
+<p>La tua mano</p>
+<button type="button" id="mano" aria-pressed="false">Appoggiata al santuario</button>
+<p>Dove si trova il santuario</p>
+<div>
+  <button type="button" class="polo" aria-pressed="false" data-polo="nord">Polo nord</button>
+  <button type="button" class="polo" aria-pressed="false" data-polo="equatore">Equatore</button>
+  <button type="button" class="polo" aria-pressed="true" data-polo="sud">Polo sud</button>
+</div>
+<p id="esito" aria-live="polite"></p>
+<p class="nota">La luce segue il segnale del telefono: senza connessione è buio. Non ricaricare la pagina.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const CIELI = ['i Gemelli', 'Focolare', 'Vuoto Fragile', 'Profondo Gigante', 'Rovo Oscuro'];
+let mano = false, polo = 'sud', tentativi = 0, finito = false, spento = false;
+
+$('mano').onclick = () => { mano = !mano; $('mano').setAttribute('aria-pressed', mano); };
+for (const b of document.querySelectorAll('.polo')) {
+  b.onclick = () => {
+    polo = b.dataset.polo;
+    document.querySelectorAll('.polo').forEach(x => x.setAttribute('aria-pressed', x === b));
+  };
+}
+
+window.addEventListener('offline', () => { spento = true; document.body.classList.add('buio'); });
+window.addEventListener('online', () => {
+  document.body.classList.remove('buio');
+  if (!spento || finito) return;
+  spento = false;
+  if (!mano) {
+    finito = true;
+    $('esito').textContent = 'La luna si è spostata senza di te. Avanza di 2 e usa di nuovo l\'Individuatore.';
+    return;
+  }
+  const cielo = CIELI[Math.floor(Math.random() * CIELI.length)];
+  if (polo === 'nord') {
+    tentativi++;
+    if (tentativi >= 3 || Math.random() < 0.34) {
+      finito = true;
+      $('esito').textContent = 'Nel cielo non c\'è nessun pianeta. Pesca la carta 806.';
+      return;
+    }
+  }
+  $('esito').textContent = 'Ti sei spostato con la luna: ora sei vicino a ' + cielo + '. Avanza di 1.';
+});
+</script>
+</body>
+</html>

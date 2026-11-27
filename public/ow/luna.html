@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>La luna</title>
+<style>
+  html { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0d1020; color: #f3ead8;
+         font-family: Georgia, serif; text-align: center; -webkit-user-select: none; user-select: none; }
+  body.buio { background: #000; color: #555; }
+  body.buio main > * { display: none; }
+  body.buio main > #oscuro { display: block; }
+  main { padding: 20px; max-width: 420px; }
+  #oscuro { display: none; }
+  button { margin: 6px; padding: 14px 20px; font: inherit; font-size: 1.05rem; color: #0d1020;
+           background: #f0a64a; border: 2px solid #f0a64a; border-radius: 4px; }
+  button[aria-pressed="false"] { background: transparent; color: #f3ead8; }
+  .luna { width: 140px; height: 140px; margin: 16px auto; border-radius: 50%;
+          background: radial-gradient(circle at 35% 35%, #cfd3dc, #6b6f80 60%, #2a2d3a); }
+  #foto { width: 120px; margin: 12px auto; padding: 8px 8px 24px; background: #f3ead8; touch-action: none;
+          -webkit-touch-callout: none; }
+  #foto .luna { width: 100px; height: 100px; margin: 0 auto; pointer-events: none; }
+  .nota { font-size: .85rem; opacity: .75; }
+  #esito { min-height: 3em; font-size: 1.15rem; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+<p id="oscuro">Buio.</p>
+<h1 id="dove"></h1>
+<div class="luna" id="luna"></div>
+<div id="foto" hidden><div class="luna"></div></div>
+<p id="esito" aria-live="polite"></p>
+<button type="button" id="scatta">Scatta una foto</button>
+<button type="button" id="avvicina">Avvicinati</button>
+<p class="nota">La luce segue il segnale del telefono: senza connessione è buio. Non ricaricare la pagina.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const CIELI = [['i Gemelli', 820], ['Focolare', 821], ['Vuoto Fragile', 822],
+                ['Profondo Gigante', 823], ['Rovo Oscuro', 824]];
+let sacco = [], ora, timer, sparita = false;
+
+function sposta() {
+  if (!sacco.length) sacco = CIELI.filter(c => c !== ora).sort(() => Math.random() - 0.5);
+  ora = sacco.pop();
+  sparita = false;
+  $('dove').textContent = 'La luna è vicino a: ' + ora[0];
+  $('luna').style.visibility = 'visible';
+  $('foto').hidden = true;
+  $('esito').textContent = '';
+  $('scatta').hidden = $('avvicina').hidden = false;
+}
+
+function atterra() {
+  $('scatta').hidden = $('avvicina').hidden = true;
+  $('esito').textContent = 'La luna non si muove. Atterri. Pesca la carta ' + ora[1] + '.';
+}
+
+$('scatta').onclick = () => { if (!sparita) $('foto').hidden = false; };
+
+$('avvicina').onclick = () => {
+  if (timer) { clearTimeout(timer); timer = null; atterra(); return; }
+  sparita = true;
+  $('luna').style.visibility = 'hidden';
+  $('foto').hidden = true;
+  $('esito').textContent = 'La nebbia ti avvolge e la luna è sparita. Avanza il segnalino di 2.';
+  $('scatta').hidden = $('avvicina').hidden = true;
+};
+
+const foto = $('foto');
+foto.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  $('esito').textContent = '…';
+  timer = setTimeout(() => { timer = null; atterra(); }, 3000);
+});
+for (const fine of ['pointerup', 'pointercancel', 'pointerleave']) {
+  foto.addEventListener(fine, () => {
+    if (!timer) return;
+    clearTimeout(timer);
+    timer = null;
+    $('esito').textContent = '';
+  });
+}
+foto.addEventListener('contextmenu', e => e.preventDefault());
+
+window.addEventListener('offline', () => document.body.classList.add('buio'));
+window.addEventListener('online', () => { document.body.classList.remove('buio'); sposta(); $('esito').textContent = 'Il cielo è cambiato. Avanza il segnalino di 1.'; });
+sposta();
+</script>
+</body>
+</html>
