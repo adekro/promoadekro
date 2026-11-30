@@ -1,5 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { LEGAL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contatti per Sviluppo Software, App e Gestionali",
@@ -18,81 +20,106 @@ export const metadata: Metadata = {
   },
 };
 
+const requests = [
+  {
+    title: "Nuovo sito o restyling",
+    text: "La tua presenza online non rappresenta più l'azienda o non porta contatti utili. Progettiamo una base più efficace.",
+  },
+  {
+    title: "Gestione interna dispersiva",
+    text: "Dati e attività sono sparsi tra fogli, chat e strumenti scollegati. Definiamo un flusso più ordinato e controllabile.",
+  },
+  {
+    title: "Automazioni e integrazioni",
+    text: "Vuoi ridurre i passaggi manuali o collegare strumenti che usi già. Individuiamo dove intervenire prima.",
+  },
+  {
+    title: "Prodotti da personalizzare",
+    text: "Una soluzione Adekro è già vicina a quello che ti serve. La adattiamo al tuo lavoro con tempi più rapidi.",
+  },
+];
+
+const details = [
+  "Che progetto hai in mente: sito, gestionale, app o automazione.",
+  "Quali problemi vuoi risolvere subito e quali attività ti fanno perdere tempo.",
+  "Quali strumenti vuoi tenere, collegare o sostituire.",
+  "Tempi desiderati, vincoli operativi e obiettivi principali.",
+];
+
+const mail = (subject: string) =>
+  `mailto:${LEGAL.email}?subject=${encodeURIComponent(subject)}`;
+
 export default function ContattiPage() {
   return (
     <>
-      <section className="section">
-        <div className="container">
-          <div className="section-shell">
-            <div className="section-header">
-              <h1>Parliamo del tuo prossimo progetto software</h1>
-              <p className="section-lead">
-                Se stai valutando sviluppo software su misura, un&apos;app web o mobile, un
-                gestionale, un sito o un&apos;integrazione, possiamo partire da una conversazione
-                semplice per capire obiettivi, criticità e priorità operative.
-              </p>
-            </div>
+      <section className="about-hero" aria-labelledby="contact-title">
+        <div className="container about-hero-grid">
+          <header>
+            <h1 id="contact-title">
+              Parliamo del tuo prossimo progetto software.
+            </h1>
+            <p>
+              Software su misura, app web o mobile, gestionale, sito o
+              integrazione: scrivici e partiamo dai tuoi obiettivi, dalle
+              difficoltà e dalle priorità.
+            </p>
             <div className="cta-row">
-              <Link href="mailto:info@adekro.com" className="btn btn-primary">
-                Scrivi a info@adekro.com
-              </Link>
+              <a href={`mailto:${LEGAL.email}`} className="btn btn-primary">
+                Scrivi a {LEGAL.email}
+              </a>
               <Link href="/prodotti" className="btn btn-secondary">
-                Guarda le soluzioni disponibili
+                Guarda le soluzioni
               </Link>
             </div>
-          </div>
+          </header>
+          {/* Foto CC0 (Unsplash via Wikimedia Commons). */}
+          <Image
+            className="about-photo"
+            src="/hero/contatti.jpg"
+            alt="Scrivania vista dall'alto con portatile, telefono, quaderni e lampada"
+            width={1200}
+            height={960}
+            sizes="(max-width: 900px) 100vw, 540px"
+            loading="eager"
+            fetchPriority="high"
+          />
         </div>
       </section>
 
-      <section className="section section-soft">
+      <section className="contact-requests" aria-labelledby="requests-title">
         <div className="container">
-          <div className="section-shell">
-            <div className="section-header">
-              <h2>Richieste frequenti su cui possiamo darti subito una direzione</h2>
-            </div>
-            <div className="cards">
-              <article className="card">
-                <h3>Nuovo sito o restyling</h3>
-                <p>
-                  Quando la presenza online non rappresenta più l&apos;azienda o non genera contatti utili, progettiamo una base più efficace.
-                </p>
-              </article>
-              <article className="card">
-                <h3>Gestione interna dispersiva</h3>
-                <p>
-                  Se dati e attività sono sparsi tra fogli, chat e strumenti scollegati, definiamo un flusso più ordinato e controllabile.
-                </p>
-              </article>
-              <article className="card">
-                <h3>Automazioni e integrazioni</h3>
-                <p>
-                  Se vuoi ridurre passaggi manuali o collegare strumenti esistenti, identifichiamo i punti in cui intervenire prima.
-                </p>
-              </article>
-              <article className="card">
-                <h3>Prodotti da personalizzare</h3>
-                <p>
-                  Se una soluzione Adekro è già vicina al tuo bisogno, possiamo adattarla al tuo contesto operativo con tempi più rapidi.
-                </p>
-              </article>
-            </div>
-          </div>
+          <h2 id="requests-title">Di cosa hai bisogno?</h2>
+          <ul>
+            {requests.map((request) => (
+              <li key={request.title}>
+                <h3>{request.title}</h3>
+                <p>{request.text}</p>
+                <a
+                  href={mail(request.title)}
+                  aria-label={`Scrivi un'email: ${request.title}`}
+                >
+                  Scrivici <b aria-hidden="true">&rarr;</b>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section className="section section-accent">
-        <div className="container">
-          <div className="section-shell">
-            <div className="section-header">
-              <h2>Più informazioni ci dai, più rapidamente possiamo essere utili</h2>
-            </div>
-            <ul className="feature-list">
-              <li>Che tipo di progetto stai valutando: sito, gestionale, app o automazione.</li>
-              <li>Quali problemi vuoi risolvere subito o quali attività oggi ti fanno perdere tempo.</li>
-              <li>Se esistono già strumenti da mantenere, integrare o sostituire.</li>
-              <li>Tempi desiderati, vincoli operativi e obiettivi principali del progetto.</li>
-            </ul>
+      <section className="about-method" aria-labelledby="details-title">
+        <div className="container about-method-grid">
+          <div className="contact-details-heading">
+            <h2 id="details-title">Cosa scriverci nell&apos;email.</h2>
+            <p>Più cose ci dici, prima possiamo aiutarti.</p>
+            <a href={mail("Richiesta di progetto")} className="btn btn-primary">
+              Prepara l&apos;email
+            </a>
           </div>
+          <ul className="contact-details">
+            {details.map((detail) => (
+              <li key={detail}>{detail}</li>
+            ))}
+          </ul>
         </div>
       </section>
     </>

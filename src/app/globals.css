@@ -1990,3 +1990,86 @@ ul {
     gap: 2.2rem;
   }
 }
+
+/* Contatti: one full-width row per request, then the email checklist on navy. */
+.contact-requests {
+  padding: 5rem 0;
+  background: var(--bg-soft);
+}
+
+.contact-requests h2 {
+  margin-bottom: 2rem;
+  color: var(--text-main);
+  font-size: clamp(1.9rem, 3.4vw, 3rem);
+  line-height: 1.15;
+}
+
+.contact-requests ul {
+  border-top: 1px solid var(--text-main);
+  list-style: none;
+}
+
+.contact-requests li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
+  gap: 2rem;
+  align-items: center;
+  padding: 1.8rem 0;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.contact-requests h3 {
+  color: var(--text-main);
+  font-size: 1.35rem;
+}
+
+.contact-requests p {
+  color: var(--text-muted);
+}
+
+.contact-requests a {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--brand-ink);
+  font-weight: 700;
+}
+
+.contact-requests a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.contact-details-heading {
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+}
+
+.contact-details-heading p {
+  color: rgba(248, 247, 241, 0.78);
+}
+
+.contact-details {
+  border-top: 1px solid var(--gold-light);
+  list-style: none;
+}
+
+.contact-details li {
+  padding: 1.4rem 0;
+  border-bottom: 1px solid rgba(241, 209, 143, 0.3);
+  font-size: 1.15rem;
+}
+
+@media (max-width: 900px) {
+  .contact-requests {
+    padding: 3rem 0;
+  }
+
+  .contact-requests li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    justify-items: start;
+  }
+}
