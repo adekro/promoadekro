@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/guide", destination: "/faq", permanent: true },
       { source: "/guide/:slug", destination: "/faq", permanent: true },
+      { source: "/prodotti/siplanner", destination: "/prodotti", permanent: true },
     ];
   },
   async headers() {

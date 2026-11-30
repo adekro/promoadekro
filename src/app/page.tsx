@@ -58,7 +58,6 @@ const heroChoices = [
 ];
 
 const professionalSlugs = ["horsehouse", "agricola", "gestionali-su-misura"];
-const eventSlugs = ["siplanner"];
 
 function productsIn(slugs: string[]) {
   return products.filter((product) => slugs.includes(product.slug));
@@ -79,25 +78,6 @@ function DimensionLine({ count }: { count: number }) {
 }
 
 function ProductPreview({ slug }: { slug: Product["slug"] }) {
-  if (slug === "siplanner") {
-    return (
-      <div className="preview-wedding" aria-hidden="true">
-        <div className="wedding-rings">
-          <span />
-          <span />
-        </div>
-        <div className="wedding-row">
-          <span>Invitati</span>
-          <b>142</b>
-        </div>
-        <div className="wedding-row">
-          <span>Budget</span>
-          <b>OK</b>
-        </div>
-      </div>
-    );
-  }
-
   if (slug === "gestionali-su-misura") {
     return (
       <div className="preview-custom" aria-hidden="true">
@@ -269,27 +249,6 @@ export default function Home() {
                   key={product.slug}
                   product={product}
                   headingLevel="h4"
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section products-section products-section-events">
-        <div className="container">
-          <div className="product-category-group product-category-group-events">
-            <DimensionLine count={productsIn(eventSlugs).length} />
-            <div className="product-category-heading">
-              <h2>Organizza il tuo matrimonio.</h2>
-              <p>Segui invitati, budget e fornitori in un solo posto.</p>
-            </div>
-            <div className="product-grid">
-              {productsIn(eventSlugs).map((product) => (
-                <ProductCard
-                  key={product.slug}
-                  product={product}
-                  headingLevel="h3"
                 />
               ))}
             </div>

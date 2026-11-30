@@ -10,7 +10,7 @@ web
 
 Due pubblici in proporzione simile:
 - **PMI in cerca di un gestionale su misura**: titolari/responsabili che non trovano un software standard adatto al proprio modo di lavorare e valutano uno sviluppo ad hoc con Adekro (servizio "Gestionali su Misura").
-- **Utenti interessati a un prodotto verticale gia pronto**: Agricola (agricoltori/agronomi), HorseHouse (maneggi/professionisti equestri), SiPlanner (coppie che organizzano il matrimonio).
+- **Utenti interessati a un prodotto verticale gia pronto**: Agricola (agricoltori/agronomi), HorseHouse (maneggi/professionisti equestri).
 
 ## Product Purpose
 
@@ -45,4 +45,4 @@ Contenuti reali (non fittizi) per ogni prodotto: descrizioni, benefit, FAQ, proc
 - Il servizio di sviluppo su misura e i prodotti verticali hanno pari peso e devono restare entrambi leggibili e raggiungibili dalla home.
 - Ogni modifica visiva deve preservare o migliorare la SEO tecnica esistente (URL, meta, schema, performance), mai comprometterla.
 - Il copy e i contenuti di prodotto sono fissi: il lavoro di design agisce su gerarchia, layout, tipografia e componenti, non sul testo.
-- Il tono resta concreto e professionale, coerente con un pubblico di PMI e utenti finali di prodotti verticali molto diversi tra loro (agricoltura, equitazione, fantacalcio, cocktail, matrimoni).
+- Il tono resta concreto e professionale, coerente con un pubblico di PMI e utenti finali di prodotti verticali molto diversi tra loro (agricoltura, equitazione).

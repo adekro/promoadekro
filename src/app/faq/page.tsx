@@ -6,14 +6,14 @@ import { SITE_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "FAQ su Gestionali, Free Beta Agricola e Sviluppo su Misura",
   description:
-    "Domande frequenti su Agricola, HorseHouse, SiPlanner e sul servizio di gestionali su misura: free beta, funzioni, tempi e sviluppo per fasi.",
+    "Domande frequenti su Agricola, HorseHouse e sul servizio di gestionali su misura: free beta, funzioni, tempi e sviluppo per fasi.",
   alternates: {
     canonical: "/faq",
   },
 };
 
 // Order on the page: the product in free beta first.
-const faqOrder = ["agricola", "horsehouse", "gestionali-su-misura", "siplanner"];
+const faqOrder = ["agricola", "horsehouse", "gestionali-su-misura"];
 
 const groups = faqOrder
   .map((slug) => products.find((product) => product.slug === slug))
