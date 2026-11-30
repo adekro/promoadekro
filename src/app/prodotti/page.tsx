@@ -74,7 +74,7 @@ export default function ProdottiPage() {
             <div className="dimension-line" aria-hidden="true">
               <span className="dimension-line-rule dimension-line-rule-start" />
               <span className="dimension-line-value">
-                {catalog.length} soluzioni
+                Infinite soluzioni
               </span>
               <span className="dimension-line-rule dimension-line-rule-end" />
             </div>

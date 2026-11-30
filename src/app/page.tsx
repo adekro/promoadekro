@@ -64,14 +64,12 @@ function productsIn(slugs: string[]) {
   return products.filter((product) => slugs.includes(product.slug));
 }
 
-function DimensionLine({ count }: { count: number }) {
-  // A dimension measures a group: a single item has nothing to measure.
-  if (count < 2) return null;
+function DimensionLine() {
   return (
     <div className="dimension-line" aria-hidden="true">
       <span className="dimension-line-rule dimension-line-rule-start" />
       <span className="dimension-line-value">
-        {count} {count === 1 ? "soluzione" : "soluzioni"}
+        Infinite soluzioni
       </span>
       <span className="dimension-line-rule dimension-line-rule-end" />
     </div>
@@ -193,7 +191,7 @@ export default function Home() {
             <h2>I prodotti Adekro</h2>
           </div>
           <div className="product-category-group product-category-group-professional">
-            <DimensionLine count={productsIn(professionalSlugs).length} />
+            <DimensionLine />
             <div className="product-category-heading">
               <h3>Gestisci il tuo maneggio o la tua azienda agricola.</h3>
               <p>

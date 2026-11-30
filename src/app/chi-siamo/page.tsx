@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { LEGAL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Sviluppo Software e Programmazione per PMI",
@@ -70,33 +70,17 @@ export default function ChiSiamoPage() {
               </Link>
             </div>
           </header>
-          <dl className="title-block">
-            <div className="title-block-wide">
-              <dt>Studio</dt>
-              <dd className="title-block-name">{LEGAL.name}</dd>
-            </div>
-            <div>
-              <dt>Sede</dt>
-              <dd>Voghera (PV)</dd>
-            </div>
-            <div>
-              <dt>Per chi</dt>
-              <dd>PMI, aziende agricole, maneggi</dd>
-            </div>
-            <div>
-              <dt>Prodotti</dt>
-              <dd>
-                <Link href="/prodotti/agricola">Agricola</Link>
-                <Link href="/prodotti/horsehouse">HorseHouse</Link>
-              </dd>
-            </div>
-            <div>
-              <dt>Contatto</dt>
-              <dd>
-                <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>
-              </dd>
-            </div>
-          </dl>
+          {/* Foto CC0 (Unsplash via Wikimedia Commons). */}
+          <Image
+            className="about-photo"
+            src="/hero/scrivania.jpg"
+            alt="Piano di lavoro con portatile, taccuino, penna e righello"
+            width={1200}
+            height={960}
+            sizes="(max-width: 900px) 100vw, 540px"
+            loading="eager"
+            fetchPriority="high"
+          />
         </div>
       </section>
 
