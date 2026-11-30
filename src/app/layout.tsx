@@ -50,9 +50,9 @@ export const metadata: Metadata = {
     "Adekro",
   ],
   openGraph: {
-    title: "Adekro | Soluzioni Informatiche per PMI",
+    title: "Software su Misura e Gestionali per PMI | Adekro",
     description:
-      "Sviluppo software su misura, app web e mobile, gestionali, automazioni e integrazioni per PMI, oltre ai prodotti Adekro.",
+      "Gestionali su misura per PMI, aziende agricole e maneggi, app web e mobile, automazioni e integrazioni API. Parlaci del tuo progetto: scrivi ad Adekro.",
     url: SITE_URL,
     siteName: "Adekro",
     locale: "it_IT",
@@ -60,9 +60,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Adekro | Soluzioni Informatiche per PMI",
+    title: "Software su Misura e Gestionali per PMI | Adekro",
     description:
-      "Sviluppo software su misura, app web e mobile, gestionali, automazioni e integrazioni per PMI, oltre ai prodotti Adekro.",
+      "Gestionali su misura per PMI, aziende agricole e maneggi, app web e mobile, automazioni e integrazioni API. Parlaci del tuo progetto: scrivi ad Adekro.",
   },
   alternates: {
     canonical: "/",

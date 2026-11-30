@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import ProductPreview from "@/components/ProductPreview";
 import { products, type Product } from "@/lib/products";
 import {
   AGRICOLA_APP_URL,
@@ -11,7 +12,7 @@ import {
 export const metadata: Metadata = {
   title: "Software su Misura e Gestionali per PMI",
   description:
-    "Adekro sviluppa gestionali su misura, software gestionale per PMI, app web e mobile, automazioni e integrazioni API per aziende agricole, maneggi e imprese.",
+    "Gestionali su misura per PMI, aziende agricole e maneggi, app web e mobile, automazioni e integrazioni API. Parlaci del tuo progetto: scrivi ad Adekro.",
   keywords: [
     "sviluppo software su misura",
     "gestionale su misura",
@@ -77,49 +78,6 @@ function DimensionLine({ count }: { count: number }) {
   );
 }
 
-function ProductPreview({ slug }: { slug: Product["slug"] }) {
-  if (slug === "gestionali-su-misura") {
-    return (
-      <div className="preview-custom" aria-hidden="true">
-        <div className="blueprint-line blueprint-line-one" />
-        <div className="blueprint-line blueprint-line-two" />
-        <div className="blueprint-node">Analisi</div>
-        <div className="blueprint-node blueprint-node-active">Sviluppo</div>
-      </div>
-    );
-  }
-
-  if (slug === "agricola") {
-    return (
-      <div className="preview-farm" aria-hidden="true">
-        <div className="field field-one" />
-        <div className="field field-two" />
-        <div className="field field-three" />
-        <div className="map-label">PARCELLA 18</div>
-        <div className="map-label">FOGLIO 3</div>
-        <div className="satellite-dot" />
-      </div>
-    );
-  }
-
-  return (
-    <div className="preview-horse" aria-hidden="true">
-      <div className="horse-mark">H</div>
-      <div className="care-list">
-        <span>
-          Dieta <b>OK</b>
-        </span>
-        <span>
-          Trattamento <b>oggi</b>
-        </span>
-        <span>
-          Allenamento <b>16:30</b>
-        </span>
-      </div>
-    </div>
-  );
-}
-
 function ProductCard({
   product,
   headingLevel,
@@ -171,8 +129,7 @@ export default function Home() {
           <header className="hero-intro">
             <h1 id="hero-title">Software gestionale per la tua attività.</h1>
             <p>
-              Scegli il tuo caso. Hai un gestionale già pronto, oppure lo
-              costruiamo su misura con te.
+              Per aziende agricole e maneggi il gestionale è già pronto; per le altre imprese lo costruiamo su misura con te.
             </p>
           </header>
           <ul className="hero-choices">
@@ -210,7 +167,7 @@ export default function Home() {
                 {AGRICOLA_BETA_END_LABEL}.
               </h2>
               <p className="section-lead">
-                Gestisci terreni, particelle e quaderno di campagna. Consulta la mappa catastale e gli indici NDVI da satellite Copernicus. Registrati e ricevi subito il coupon per l&apos;abbonamento Pro.
+                Gestisci terreni, particelle e quaderno di campagna, con la mappa catastale e gli indici NDVI da satellite Copernicus. Quando ti registri ricevi subito il coupon per l&apos;abbonamento Pro.
               </p>
             </div>
             <div className="cta-row">
@@ -240,7 +197,7 @@ export default function Home() {
             <div className="product-category-heading">
               <h3>Gestisci il tuo maneggio o la tua azienda agricola.</h3>
               <p>
-                Scegli un gestionale pronto. Se hai esigenze diverse, lo costruiamo con te.
+                Puoi usare un gestionale già pronto oppure, se hai esigenze diverse, costruirne uno con noi.
               </p>
             </div>
             <div className="product-grid product-grid-featured">
@@ -264,7 +221,7 @@ export default function Home() {
             </div>
             <div className="operational-copy">
               <p>
-                Raccontaci come lavori. Progettiamo il software gestionale, le app e le integrazioni API che ti servono.
+                Raccontaci come lavori e progettiamo il software gestionale, le app e le integrazioni API che ti servono.
               </p>
               <Link href="/contatti" className="btn btn-primary">
                 Richiedi un preventivo
@@ -286,7 +243,7 @@ export default function Home() {
               <li>
                 <h3>Automazioni e integrazioni API</h3>
                 <p>
-                  Elimina i passaggi manuali. Collega i sistemi che usi già.
+                  Colleghiamo i sistemi che usi già, così elimini i passaggi manuali.
                 </p>
               </li>
             </ul>

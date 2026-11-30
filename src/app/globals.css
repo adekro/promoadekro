@@ -1584,3 +1584,227 @@ ul {
     max-width: 34rem;
   }
 }
+
+/* Catalogue: an index sheet, then one full row per solution. */
+.catalog-hero {
+  padding: 4.5rem 0;
+}
+
+.catalog-hero-grid,
+.catalog-row-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.catalog-hero header,
+.catalog-copy {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.catalog-hero h1 {
+  color: var(--text-main);
+  font-size: clamp(2.2rem, 3.8vw, 3.3rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.catalog-hero header p {
+  color: var(--text-muted);
+  font-size: clamp(1.02rem, 1.7vw, 1.15rem);
+}
+
+.catalog-index {
+  margin-bottom: 1.2rem;
+  border: 1px solid var(--text-main);
+  border-radius: var(--radius);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-plate);
+  list-style: none;
+}
+
+.catalog-index li + li {
+  border-top: 1px solid var(--line-strong);
+}
+
+.catalog-index a {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 1.1rem;
+  align-items: center;
+  padding: 1.1rem 1.2rem;
+}
+
+.catalog-index a:hover {
+  background: var(--bg-soft);
+}
+
+.catalog-index a:focus-visible {
+  outline-offset: -3px;
+}
+
+.catalog-index img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.catalog-index span {
+  display: grid;
+  color: var(--text-muted);
+  font-size: var(--text-small);
+}
+
+.catalog-index strong {
+  color: var(--text-main);
+  font-size: 1.15rem;
+}
+
+.catalog-index b {
+  color: var(--brand-ink);
+}
+
+.catalog-row {
+  padding: 5rem 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 6rem;
+}
+
+.catalog-row:nth-of-type(even) {
+  background: var(--bg-soft);
+}
+
+.catalog-row:nth-of-type(odd) .catalog-visual {
+  order: -1;
+}
+
+.catalog-copy h2 {
+  color: var(--text-main);
+  font-size: clamp(2rem, 4vw, 3.3rem);
+  line-height: 1.1;
+}
+
+.catalog-category {
+  margin-top: -0.7rem;
+  color: var(--brand-ink);
+  font-weight: 700;
+}
+
+.catalog-copy > p {
+  max-width: 56ch;
+}
+
+.catalog-benefits {
+  border-top: 1px solid var(--line-strong);
+  list-style: none;
+}
+
+.catalog-benefits li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--text-muted);
+}
+
+.catalog-visual {
+  display: grid;
+  min-height: 28rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-plate);
+}
+
+.catalog-process {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: rgba(241, 209, 143, 0.3);
+  box-shadow: var(--shadow-plate);
+  list-style: none;
+}
+
+.catalog-process li {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  background: var(--bg-strong);
+  color: var(--text-light);
+}
+
+.catalog-process span {
+  color: var(--gold-light);
+  font-size: var(--text-label);
+  font-weight: 700;
+}
+
+.catalog-process h3 {
+  font-size: 1.15rem;
+}
+
+.catalog-process p {
+  color: rgba(248, 247, 241, 0.78);
+  font-size: var(--text-small);
+}
+
+@media (max-width: 900px) {
+  .catalog-hero {
+    padding: 3rem 0;
+  }
+
+  .catalog-hero-grid,
+  .catalog-row-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.2rem;
+  }
+
+  .catalog-row {
+    padding: 3rem 0;
+  }
+
+  .catalog-row:nth-of-type(odd) .catalog-visual {
+    order: 0;
+  }
+
+  .catalog-visual {
+    min-height: 18rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .catalog-process {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The drawn sheets are card-sized by default: scale them up in the catalogue. */
+.catalog-visual .preview-horse {
+  gap: 1.6rem;
+  padding: 2.4rem 2.4rem 3.2rem;
+}
+
+.catalog-visual .horse-mark {
+  width: 6.5rem;
+  height: 6.5rem;
+  font-size: 3.4rem;
+}
+
+.catalog-visual .care-list {
+  gap: 0;
+}
+
+.catalog-visual .care-list span {
+  padding: 1.1rem 0;
+  font-size: var(--text-body);
+}
+
+.catalog-index a {
+  grid-template-columns: 88px 1fr auto;
+}
+
+.catalog-index img {
+  width: 88px;
+}
