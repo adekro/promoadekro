@@ -86,11 +86,11 @@ typography:
     fontSize: "clamp(1.1rem, 1.8vw, 1.35rem)"
     fontWeight: 700
     lineHeight: 1.2
-  hero-title-compact:
+  hero-title:
     fontFamily: "Merriweather, Georgia, serif"
-    fontSize: "clamp(2.75rem, 13vw, 3.8rem)"
+    fontSize: "clamp(2.5rem, 3.5vw, 3.8rem)"
     fontWeight: 700
-    lineHeight: 1.0
+    lineHeight: 1.05
   lead:
     fontFamily: "Space Grotesk, Segoe UI, sans-serif"
     fontSize: "clamp(1.02rem, 1.7vw, 1.15rem)"
@@ -172,10 +172,10 @@ Confirmed visual rejections: no blob/gradient hero art, no soft pill badges as c
 **Key Characteristics:**
 - Product previews are drawing sheets: a flat navy plate, gold-light linework and ivory type, one dimension line along the foot. Six products, one visual language; no per-product palettes, no photography.
 - Dimension lines ("quote") with end ticks measure groups of content and carry a real value (the product count in each group), never a decorative number.
-- Fine millimeter blueprint grid (`--grid-line`, `--grid-line-dark`) used sparingly: hero panel and a couple of illustrative product-card previews only, never as an ambient global texture.
+- Fine millimeter blueprint grid (`--grid-line`, `--grid-line-dark`) used sparingly: the custom-software product-card preview only, never as an ambient global texture.
 - Hard "offset plate" shadows (zero blur, `6px 6px 0`) at rest, pushed further and gold-tinted on hover, instead of diffuse blur.
 - Sharp-to-slightly-softened corners (6px/8px) everywhere except the primary CTA, which stays a pill.
-- Merriweather serif for headings treated as technical caption type; Space Grotesk with tabular numerals for UI, data, and process indices.
+- Merriweather serif for headings treated as technical caption type; Space Grotesk with tabular numerals for UI, data, and slide indices.
 - The `.sheet-tab` component replaces every eyebrow/kicker label with a drafting title-block tag.
 
 ## Colors
@@ -183,14 +183,14 @@ Confirmed visual rejections: no blob/gradient hero art, no soft pill badges as c
 Navy and blue-reale on warm ivory, with brand gold reserved for ink, not fill.
 
 ### Primary
-- **Deep Navy Plate** (`#03152f`, token `bg-strong`): the darkest surface — hero blueprint panel, sheet-tab background, section-accent panels, footer-adjacent dark blocks.
-- **Royal Blue Accent** (`#082b5c`, token `bg-accent`): paired with Deep Navy Plate in the dark-panel gradients (hero blueprint, `.section-accent`, `.operational-grid`); also the stat-value color on light surfaces.
+- **Deep Navy Plate** (`#03152f`, token `bg-strong`): the darkest surface — homepage hero stage, sheet-tab background, section-accent panels, footer-adjacent dark blocks.
+- **Royal Blue Accent** (`#082b5c`, token `bg-accent`): paired with Deep Navy Plate in the dark-panel gradients (`.section-accent`, `.operational-grid`); also the stat-value color on light surfaces.
 - **Blue-Mid** (`#0b438a`, token `blue-mid`): a mid-tone accent used inside illustrative product-preview art (credit bars, farm-map fields), not a UI chrome color.
 
 ### Secondary
 - **Brand Gold** (`#c8953e`, token `brand`) / **Brand Gold Dark** (`#9d6d25`, token `brand-dark`): the primary CTA fill and its hover state, dimension-line and divider ink, the feature-list bullet, focus outlines, selection color. Used as a small solid fill only on the CTA pill and small marks (bullets, toggle, satellite dot) — never as a large background field. `brand-dark` is for lines and fills; it measures 4.3:1 on ivory, so it is not used for text.
 - **Brand Ink** (`#85591a`, token `brand-ink`): the text-safe darker gold (5.4:1 on soft slate, 5.8:1 on ivory) for small gold-toned type: the active nav item, "Scopri …" product links, legal links, cookie labels and status text.
-- **Gold-Light Ink** (`#f1d18f`, token `gold-light`): the "drafting ink" tone — sheet-tab text, process-index numbers and borders, dark-panel headings/dividers, all linework and labels inside product previews and the service list, and the recolored gestionali-su-misura icon glyph (previously an off-palette teal, corrected to this token during finish review).
+- **Gold-Light Ink** (`#f1d18f`, token `gold-light`): the "drafting ink" tone — sheet-tab text, hero slide indices and captions, dark-panel headings/dividers, all linework and labels inside product previews and the service list, and the recolored gestionali-su-misura icon glyph (previously an off-palette teal, corrected to this token during finish review).
 
 ### Neutral
 - **Warm Ivory** (`#fbf9f4`, token `bg-main`): page background.
@@ -218,18 +218,18 @@ Navy and blue-reale on warm ivory, with brand gold reserved for ink, not fill.
 - **Headline** (700, `clamp(2.1rem, 4vw, 3.3rem)`, line-height 1.2, tracking -0.03em): standard section h1.
 - **Title** (700, `clamp(1.4rem, 2.4vw, 2.3rem)` down to `clamp(1.1rem, 1.8vw, 1.45rem)` in cards): section and card h2/h3.
 - **Body** (400, 1rem, `--text-body`, line-height 1.7): paragraph copy, including product-card and service-list text on every width, capped at ~70ch (`.section-lead`) or ~65ch (footer intro).
-- **Heading and display exceptions** (frontmatter roles `card-title`, `stat-value`, `subsection-title`, `category-title`, `section-title-lg`, `cta-title`, `service-title`, `hero-title-compact`, `lead`, `product-title`, `legal-heading`, `glyph`): each heading role keeps its own fluid `clamp()` tuned to where it sits. They are documented so the scale is explicit; a new heading should reuse the nearest role rather than add a thirteenth.
-- **Small** (400–700, 0.875rem, `--text-small`): captions, breadcrumbs, cookie help text, table and meta lines, hero-panel sublines, source and date lines in guides and news.
-- **Label** (700, 0.75rem, `--text-label`, letter-spacing 0.08–0.1em, uppercase): sheet-tab text, process-index digits, dimension-line values, preview type, footer column headings — always Space Grotesk with tabular numerals where the label carries a count or step number.
+- **Heading and display exceptions** (frontmatter roles `card-title`, `stat-value`, `subsection-title`, `category-title`, `section-title-lg`, `cta-title`, `service-title`, `hero-title`, `lead`, `product-title`, `legal-heading`, `glyph`): each heading role keeps its own fluid `clamp()` tuned to where it sits. They are documented so the scale is explicit; a new heading should reuse the nearest role rather than add a thirteenth.
+- **Small** (400–700, 0.875rem, `--text-small`): captions, breadcrumbs, cookie help text, table and meta lines, hero slide captions and controls, source and date lines in guides and news.
+- **Label** (700, 0.75rem, `--text-label`, letter-spacing 0.08–0.1em, uppercase): sheet-tab text, hero slide indices, dimension-line values, preview type, footer column headings — always Space Grotesk with tabular numerals where the label carries a count or step number.
 
 ### Named Rules
 **The Role Scale Rule.** Text below headings uses three sizes only: label 0.75rem, small 0.875rem, body 1rem. A new in-between value is a defect; map it to the nearest role.
 
-**The Labeled-Information Rule.** A small uppercase label is only used when it carries real information (a product category, a news sector, a numbered process step); it always renders as the `.sheet-tab` drafting tab, never as a bare decorative eyebrow line above a heading.
+**The Labeled-Information Rule.** A small uppercase label is only used when it carries real information (a product category, a news sector, a numbered process step, a dated offer); it always renders as the `.sheet-tab` drafting tab, never as a bare decorative eyebrow line above a heading.
 
 ## Layout
 
-Centered container at `min(1100px, 100% - 2.4rem)`, widened to `min(1280px, 100% - 2.4rem)` for the header/nav row. Sections use flat vertical rhythm (`.section` padding 3.2rem top/bottom, collapsing to 1rem between adjacent sections) rather than a hard-bordered card wrapping every section. Two-column grids are the default composition for hero and CTA blocks (`.product-hero-grid`, `.operational-grid`), collapsing to a single column under 900px. Product groups are separated by a dimension line (`.dimension-line`), not a border. The dark service block holds a three-item list (`.service-list`, three columns, one under 900px) beside the single contact CTA; there is no separate strip of cards after it. The header needs about 950px for logo, six links and the CTA on one row: below 1200px the brand caption is hidden, below 1100px nav and CTA padding tighten, and below 1000px it stacks and is no longer sticky (stacked it is ~250px tall). `overflow-x: clip` (not `hidden`) is used so desktop sticky keeps working. Under 640px product cards are one column, preview above copy. Product and feature grids are 2-column (`.cards`, `.product-grid`, `.stats-grid` at 3-column), collapsing to 1 column under 900px. `.section-shell` is a bare positioning wrapper — no border, background, or shadow of its own — used specifically so a grid of cards is never nested inside a second bordered card; `.section.section-soft` instead applies a flat full-bleed tint at the section level, and `.section-accent .section-shell` is the one exception that keeps a real bordered/shadowed dark panel, because it is always a single CTA/feature block, never a wrapper around other cards.
+Centered container at `min(1100px, 100% - 2.4rem)`, widened to `min(1280px, 100% - 2.4rem)` for the header/nav row. Sections use flat vertical rhythm (`.section` padding 3.2rem top/bottom, collapsing to 1rem between adjacent sections) rather than a hard-bordered card wrapping every section. Two-column grids are the default composition for hero and CTA blocks (`.hero-stage`, `.operational-grid`; the hero stage is full-bleed, see Hero Stage), collapsing to a single column under 900px. Product groups are separated by a dimension line (`.dimension-line`), not a border. The dark service block holds a three-item list (`.service-list`, three columns, one under 900px) beside the single contact CTA; there is no separate strip of cards after it. The header needs about 950px for logo, six links and the CTA on one row: below 1200px the brand caption is hidden, below 1100px nav and CTA padding tighten, and below 1000px it stacks and is no longer sticky (stacked it is ~250px tall). `overflow-x: clip` (not `hidden`) is used so desktop sticky keeps working. Under 640px product cards are one column, preview above copy. Product and feature grids are 2-column (`.cards`, `.product-grid`, `.stats-grid` at 3-column), collapsing to 1 column under 900px. `.section-shell` is a bare positioning wrapper — no border, background, or shadow of its own — used specifically so a grid of cards is never nested inside a second bordered card; `.section.section-soft` instead applies a flat full-bleed tint at the section level, and `.section-accent .section-shell` is the one exception that keeps a real bordered/shadowed dark panel, because it is always a single CTA/feature block, never a wrapper around other cards.
 
 ## Elevation & Depth
 
@@ -237,7 +237,7 @@ Depth is structural, not ambient: instead of diffuse blurred drop shadows, surfa
 
 ### Shadow Vocabulary
 - **Plate (light)** (`box-shadow: 6px 6px 0 rgba(6, 27, 57, 0.16)`, token `--shadow-plate`): resting state for `.card`, `.stat-card`, `.product-card`.
-- **Plate (dark)** (`box-shadow: 6px 6px 0 rgba(200, 149, 62, 0.32)`, token `--shadow-plate-dark`): resting state for dark panels — `.hero-blueprint`, `.section-accent .section-shell`, `.operational-grid`.
+- **Plate (dark)** (`box-shadow: 6px 6px 0 rgba(200, 149, 62, 0.32)`, token `--shadow-plate-dark`): resting state for dark panels — `.section-accent .section-shell`, `.operational-grid`.
 - **Plate hover (gold push)** (`box-shadow: 10px 10px 0 rgba(200, 149, 62, 0.16)` on cards/stats, `12px 12px 0 rgba(6, 27, 57, 0.12)` on product cards): the offset grows and the card nudges up-left (`translate(-2px,-2px)` to `-3px,-3px`) on hover, paired with a border color shift to brand gold.
 - No blurred shadow anywhere: the sheet-tab (`3px 3px 0`) and the cookie-consent dialog (`8px 8px 0`) also use flat offsets. The sticky header keeps a backdrop blur, which is a translucency effect, not a shadow.
 
@@ -246,7 +246,7 @@ Depth is structural, not ambient: instead of diffuse blurred drop shadows, surfa
 
 ## Shapes
 
-Corners are sharp-to-slightly-softened by default: 6px (`--radius`) for cards, stat blocks, product cards, footer columns, and 6px (`--radius-lg`, the system maximum) for larger dark panels (hero blueprint, section-accent, operational grid). Buttons split the rule deliberately: `.btn-secondary` uses the sharp 4px radius like the rest of the system, while `.btn-primary` is the one full pill (999px) in the system, reserved for the primary call to action. Borders are hairline (1px) and do real structural work — card outlines, section dividers, the dashed `.process-connector` between process nodes — rather than being decorative. The fine millimeter grid (`.blueprint-grid`, `.blueprint-grid-dark`, 22–24px cell) is the system's one recurring background texture, restricted to the hero blueprint panel and the custom-gestionali product-card preview.
+Corners are sharp-to-slightly-softened by default: 6px (`--radius`) for cards, stat blocks, product cards, footer columns, and 6px (`--radius-lg`, the system maximum) for larger dark panels (section-accent, operational grid). Buttons split the rule deliberately: `.btn-secondary` uses the sharp 4px radius like the rest of the system, while `.btn-primary` is the one full pill (999px) in the system, reserved for the primary call to action. Borders are hairline (1px) and do real structural work — card outlines, section dividers, the rule above each hero carousel control — rather than being decorative. The fine millimeter grid (`.blueprint-grid`, `.blueprint-grid-dark`, 22–24px cell) is the system's one recurring background texture, restricted to the custom-gestionali product-card preview.
 
 ## Components
 
@@ -278,15 +278,21 @@ Inside the dark service block: three items, each a `gold-light` Merriweather h3 
 ### Sheet Tab (signature component)
 A small dark-navy tab with gold-ink uppercase text, standing in for every eyebrow/kicker in the system. Two placements: absolute-positioned overlapping a container's top-left edge (`.sheet-tab`, used on product-detail and novita hero panels and process-step cards, labeled "Fase 1/2/3") or set inline before a heading (`.sheet-tab.sheet-tab-inline`, used on every product card's category label on the home page and `/prodotti` catalog). It only ever carries real information — a category, a sector, or a step number — never a decorative caption.
 
-### Hero Blueprint (signature component)
-The dark "foglio di lavorazione" (work sheet) panel that fills the homepage hero's right column: navy-to-royal-blue gradient, fine gold-tinted millimeter grid, a `.process-track` of three `.process-node` rows with tabular `.process-index` tags (01/02/03 — Analisi / Progettazione / Sviluppo) joined by a dashed `.process-connector`, and a `.hero-blueprint-status` row with a gold-light status dot (decorative, not a live status) that pulses only when the visitor has not asked for reduced motion; the panel is `aria-hidden` and its entrance is a 14px rise, never an opacity fade from zero. This panel did not exist before this build; it replaces what was previously an empty second hero column.
+### Hero Stage (signature component)
+The homepage hero (`.hero-stage`): a full-bleed, two-equal-column sheet on `bg-strong`, stacked under 900px. Left: the dated beta tab (outlined `gold-light`, no shadow), the page's only h1 (role `hero-title`, ivory), the lead, the primary pill and an outlined ivory secondary button; the copy's left edge matches the `.container` edge. Right: the Hero Carousel. The stage is flat: no grid, gradient or overlay on the photographs.
+
+### Hero Carousel
+`src/components/HeroCarousel.tsx`: three photographs, one per sector (aziende agricole, maneggi, PMI), each with a flat navy caption plate (2px `brand` top rule) linking to its product page. A control row selects a slide (index 01/02/03 plus sector name; the active one has a `brand` top rule; indices hidden under 640px) and holds a Pausa/Avvia button. It advances every 6s, holds on hover and focus, and never auto-advances under `prefers-reduced-motion: reduce`. Inactive slides are `inert`. The change is a 700ms crossfade, only when motion is allowed.
+
+### Photography
+Allowed in the hero and in carousels. Real client photos and product screenshots come first; otherwise free-licence stock (preferably CC0), self-hosted in `public/hero/`, served through `next/image`, with descriptive Italian alt text. Text sits on solid navy plates, never directly on a photograph. Product previews stay drawn, not photographed.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** use the hard offset plate shadow (`6px 6px 0`, zero blur) for any new in-flow card or panel; grow the offset and tint it gold on hover instead of adding blur.
 - **Do** use `.sheet-tab` for any new category, sector, or step label; never place a bare uppercase caption line above a heading.
-- **Do** keep the millimeter blueprint grid rare — one hero panel or one illustrative preview per screen, not an ambient global texture.
+- **Do** keep the millimeter blueprint grid rare — one illustrative preview per screen, not an ambient global texture.
 - **Do** keep the primary CTA as the system's only pill; every other new component uses the 6px/8px sharp radius scale.
 - **Do** use Space Grotesk with tabular numerals for any counted value (stats, indices, prices, quantities).
 - **Do** set small gold-toned text on light grounds in `brand-ink` (`#85591a`); keep `brand-dark` for lines and the CTA hover fill.

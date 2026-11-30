@@ -94,8 +94,8 @@ body {
   outline-offset: 3px;
 }
 
-.hero-blueprint *:focus-visible,
 .operational-grid *:focus-visible,
+.hero-stage *:focus-visible,
 .section-accent *:focus-visible {
   outline-color: var(--gold-light);
 }
@@ -779,156 +779,15 @@ ul {
 
 .cookie-primary-button { background: var(--bg-accent); color: #fff; }
 
-.product-hero {
-  padding: 5.4rem 0 4.6rem;
-}
-
-.product-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(22rem, 0.82fr);
-  align-items: center;
-  gap: 4.5rem;
-}
-
 .hero-copy {
   display: grid;
   gap: 1.15rem;
-}
-
-.product-hero .hero-copy h1 {
-  max-width: 20ch;
-  color: var(--text-main);
-  font-size: clamp(2.6rem, 4.6vw, 4.4rem);
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 0.98;
 }
 
 .hero-copy p {
   max-width: 56ch;
   font-size: clamp(1.02rem, 1.7vw, 1.15rem);
   color: var(--text-muted);
-}
-
-/* Hero blueprint panel: the drawing sheet that visualizes how a project moves
-   through Adekro, standing in for a generic hero illustration. */
-.hero-blueprint {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: 1.6rem 1.5rem;
-  border-radius: var(--radius-lg);
-  background: var(--bg-strong);
-  border: 1px solid rgba(241, 209, 143, 0.28);
-  box-shadow: var(--shadow-plate-dark);
-  color: var(--text-light);
-}
-
-.hero-blueprint::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(var(--grid-line-dark) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line-dark) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-
-.hero-blueprint-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 1.1rem;
-  border-bottom: 1px solid rgba(241, 209, 143, 0.2);
-  font-size: var(--text-label);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(247, 246, 236, 0.6);
-}
-
-.hero-blueprint-heading strong {
-  color: var(--gold-light);
-  font-size: var(--text-small);
-  letter-spacing: 0.06em;
-}
-
-.process-track {
-  display: grid;
-  gap: 0;
-  padding: 1.3rem 0 0.6rem;
-}
-
-.process-node {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 0.9rem;
-}
-
-.process-index {
-  display: grid;
-  place-items: center;
-  width: 2.4rem;
-  height: 2.4rem;
-  border: 1px solid rgba(241, 209, 143, 0.4);
-  color: var(--gold-light);
-  font-size: var(--text-label);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.process-node-active .process-index {
-  background: var(--brand);
-  border-color: var(--brand);
-  color: #03152f;
-}
-
-.process-label {
-  display: grid;
-  gap: 0.15rem;
-}
-
-.process-label strong {
-  font-size: var(--text-body);
-  font-weight: 700;
-}
-
-.process-label span {
-  font-size: var(--text-small);
-  color: rgba(247, 246, 236, 0.62);
-}
-
-.process-connector {
-  width: 1px;
-  height: 1.5rem;
-  margin-left: 1.2rem;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(241, 209, 143, 0.5) 0,
-    rgba(241, 209, 143, 0.5) 4px,
-    transparent 4px,
-    transparent 8px
-  );
-}
-
-.hero-blueprint-status {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 1.2rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(241, 209, 143, 0.2);
-  color: rgba(247, 246, 236, 0.7);
-  font-size: var(--text-label);
-}
-
-.hero-blueprint-status i {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--gold-light);
-  box-shadow: 0 0 0 4px rgba(241, 209, 143, 0.18);
 }
 
 .products-section {
@@ -1405,42 +1264,12 @@ ul {
   font-size: var(--text-body);
 }
 
-@keyframes sheetRise {
-  from {
-    transform: translateY(14px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-blueprint {
-    animation: sheetRise 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-
-  .hero-blueprint-status i {
-    animation: statusPulse 2.4s ease-in-out infinite;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .card:hover,
   .stat-card:hover,
   .product-card:hover,
   .btn:hover {
     transform: none;
-  }
-}
-
-@keyframes statusPulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.45;
   }
 }
 
@@ -1532,21 +1361,12 @@ ul {
 }
 
 @media (max-width: 900px) {
-  .product-hero-grid,
   .operational-grid {
     grid-template-columns: 1fr;
   }
 
-  .product-hero-grid {
-    gap: 2.5rem;
-  }
-
   .service-list {
     grid-template-columns: 1fr;
-  }
-
-  .hero-blueprint {
-    max-width: 38rem;
   }
 
   .products-heading {
@@ -1577,17 +1397,6 @@ ul {
 }
 
 @media (max-width: 640px) {
-  .product-hero {
-    padding: 3.8rem 0 3rem;
-  }
-
-  .product-hero .hero-copy h1 {
-    font-size: clamp(2.75rem, 13vw, 3.8rem);
-  }
-
-  .hero-blueprint {
-    padding: 1.2rem 1.1rem;
-  }
 
   .products-section {
     padding: 2.4rem 0 3rem;
@@ -1618,16 +1427,6 @@ ul {
   .operational-grid {
     padding: 2rem 1.35rem;
   }
-}
-
-/* Hero plate: the status line is a dimension of the sheet, not a pulse. */
-.hero-blueprint .dimension-line {
-  margin: 1.2rem 0 0;
-  color: rgba(247, 246, 236, 0.7);
-}
-
-.hero-blueprint .dimension-line-rule {
-  --dimension-ink: var(--gold-light);
 }
 
 /* FAQ: spec-sheet rows. Flat plate, numbered, native <details> (no script). */
@@ -1737,5 +1536,185 @@ ul {
 
   .faq-item p {
     padding-left: 1.2rem;
+  }
+}
+
+/* Hero stage: full-bleed sheet, navy plate for the words, photographs beside it.
+   The left padding keeps the copy on the same edge as .container. */
+.hero-stage {
+  --hero-edge: max(1.2rem, calc((100vw - 1100px) / 2));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: clamp(34rem, calc(100svh - 7rem), 46rem);
+  background: var(--bg-strong);
+  color: var(--text-light);
+}
+
+.hero-stage .hero-copy {
+  align-content: center;
+  gap: 1.4rem;
+  padding: 2.5rem 2.5rem 2.5rem var(--hero-edge);
+}
+
+.hero-stage h1 {
+  color: var(--text-light);
+  font-size: clamp(2.5rem, 3.5vw, 3.8rem);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.hero-stage .hero-copy p {
+  color: rgba(248, 247, 241, 0.78);
+}
+
+.hero-stage .hero-beta-tab {
+  align-items: center;
+  background: transparent;
+  border: 1px solid var(--gold-light);
+  box-shadow: none;
+}
+
+.hero-stage .btn-primary {
+  box-shadow: 4px 4px 0 rgba(241, 209, 143, 0.3);
+}
+
+.hero-stage .btn-secondary {
+  background: transparent;
+  border-color: rgba(248, 247, 241, 0.45);
+  color: var(--text-light);
+}
+
+.hero-stage .btn-secondary:hover {
+  background: var(--text-light);
+  color: var(--text-main);
+}
+
+.hero-carousel {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+}
+
+.hero-slides {
+  position: relative;
+  min-height: 22rem;
+  overflow: hidden;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.hero-slide.is-active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.hero-slide img {
+  object-fit: cover;
+}
+
+.hero-slide-caption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: grid;
+  gap: 0.2rem;
+  max-width: calc(100% - 1.5rem);
+  padding: 1.1rem 1.5rem;
+  background: var(--bg-strong);
+  border-top: 2px solid var(--brand);
+}
+
+.hero-slide-caption strong {
+  font-family: var(--font-merriweather), Georgia, serif;
+  font-size: 1.35rem;
+}
+
+.hero-slide-caption span {
+  color: var(--gold-light);
+  font-size: var(--text-small);
+}
+
+.hero-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+}
+
+.hero-control {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  min-height: 3.5rem;
+  padding: 1rem;
+  background: var(--bg-strong);
+  border: 0;
+  border-top: 3px solid rgba(248, 247, 241, 0.2);
+  color: rgba(248, 247, 241, 0.7);
+  font: inherit;
+  font-size: var(--text-small);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.hero-control:hover {
+  color: var(--text-light);
+}
+
+.hero-control[aria-current="true"] {
+  border-top-color: var(--brand);
+  color: var(--text-light);
+}
+
+.hero-control span {
+  color: var(--gold-light);
+  font-size: var(--text-label);
+}
+
+.hero-control:focus-visible {
+  outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-slide {
+    transition: opacity 700ms ease, visibility 700ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-control-pause {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-stage {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .hero-stage .hero-copy {
+    padding: 3rem 1.2rem 2.5rem;
+  }
+
+  .hero-slides {
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-control {
+    justify-content: center;
+    padding: 0.8rem 0.4rem;
+  }
+
+  .hero-control span {
+    display: none;
   }
 }

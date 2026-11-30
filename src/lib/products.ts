@@ -24,7 +24,7 @@ export const products: Product[] = [
     category: "Gestionale personalizzato",
     logo: "/loghiprodotti/gestionali-su-misura.svg",
     shortDescription:
-      "Il servizio con cui costruiamo, insieme ai nostri esperti, un gestionale personalizzato ad hoc sulle esigenze reali della tua azienda.",
+      "Costruiamo con te il gestionale per la tua azienda.",
     metaDescription:
       "Costruiamo insieme ai nostri esperti un gestionale su misura per la tua azienda: analisi guidata, sviluppo per fasi, evoluzione continua. Parliamone insieme.",
     longDescription:
@@ -92,7 +92,7 @@ export const products: Product[] = [
     category: "Gestionale per maneggi",
     logo: "/loghiprodotti/horsehouse.png",
     shortDescription:
-      "Un gestionale dedicato alla cura quotidiana del cavallo, dalla dieta ai trattamenti fino agli allenamenti.",
+      "Segui ogni cavallo: dieta, trattamenti e allenamenti.",
     metaDescription:
       "Organizza dieta, trattamenti e allenamenti di ogni cavallo del maneggio in un'unica scheda condivisa dal team, aggiornata ogni giorno. Richiedi una demo.",
     longDescription:
@@ -132,7 +132,7 @@ export const products: Product[] = [
     category: "Gestionale agricolo",
     logo: "/loghiprodotti/agricola.png",
     shortDescription:
-      "Il gestionale per visualizzare terreni, colture e trattamenti in un unico quadro operativo.",
+      "Controlla terreni, colture e trattamenti in un solo quadro.",
     metaDescription:
       "Gestisci terreni, particelle e colture con dati satellitari Copernicus e storico dei trattamenti fitosanitari in un'unica mappa operativa. Prova la free beta gratis.",
     longDescription:
@@ -181,7 +181,7 @@ export const products: Product[] = [
     category: "App per organizzare il matrimonio",
     logo: "/loghiprodotti/siplanner.svg",
     shortDescription:
-      "L'app che raccoglie invitati, budget e fornitori del matrimonio in un unico spazio organizzato.",
+      "Gestisci invitati, budget e fornitori del tuo matrimonio.",
     metaDescription:
       "Organizza il matrimonio senza perdere nulla di vista: lista invitati con conferme, budget, fornitori e cronoprogramma in un'unica app. Scopri SiPlanner.",
     longDescription:

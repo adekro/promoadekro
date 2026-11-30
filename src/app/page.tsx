@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import HeroCarousel from "@/components/HeroCarousel";
 import { products, type Product } from "@/lib/products";
 import {
   AGRICOLA_APP_URL,
@@ -161,70 +162,33 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
       />
-      <section className="product-hero">
-        <div className="container product-hero-grid">
-          <div className="hero-copy">
-            <a
-              href={AGRICOLA_APP_URL}
-              target="_blank"
-              rel="noopener"
-              className="sheet-tab sheet-tab-inline hero-beta-tab"
-              aria-label={`Agricola in free beta fino al ${AGRICOLA_BETA_END_LABEL}: apri agricola.adekro.com`}
-            >
-              Agricola free beta · fino al {AGRICOLA_BETA_END_LABEL}
-            </a>
-            <h1>Gestionali su misura per PMI, aziende agricole e maneggi.</h1>
-            <p>
-              Software che segue il lavoro, non il contrario. Sviluppiamo
-              software su misura, app web, app mobile e gestionali per chi deve
-              decidere, organizzare e tenere tutto sotto controllo.
-            </p>
-            <div className="cta-row">
-              <Link href="/prodotti" className="btn btn-primary">
-                Esplora i prodotti
-              </Link>
-              <Link href="/contatti" className="btn btn-secondary">
-                Parliamo del tuo progetto
-              </Link>
-            </div>
-          </div>
-          <div className="hero-blueprint" aria-hidden="true">
-            <div className="hero-blueprint-heading">
-              <span>Foglio di lavorazione</span>
-              <strong>Adekro</strong>
-            </div>
-            <div className="process-track">
-              <div className="process-node">
-                <span className="process-index">01</span>
-                <div className="process-label">
-                  <strong>Analisi</strong>
-                  <span>Processi e priorità reali</span>
-                </div>
-              </div>
-              <div className="process-connector" />
-              <div className="process-node">
-                <span className="process-index">02</span>
-                <div className="process-label">
-                  <strong>Progettazione</strong>
-                  <span>Flussi, dati, permessi</span>
-                </div>
-              </div>
-              <div className="process-connector" />
-              <div className="process-node process-node-active">
-                <span className="process-index">03</span>
-                <div className="process-label">
-                  <strong>Sviluppo</strong>
-                  <span>Per fasi verificabili</span>
-                </div>
-              </div>
-            </div>
-            <div className="dimension-line">
-              <span className="dimension-line-rule dimension-line-rule-start" />
-              <span className="dimension-line-value">3 fasi verificabili</span>
-              <span className="dimension-line-rule dimension-line-rule-end" />
-            </div>
+      <section className="hero-stage" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <a
+            href={AGRICOLA_APP_URL}
+            target="_blank"
+            rel="noopener"
+            className="sheet-tab sheet-tab-inline hero-beta-tab"
+            aria-label={`Agricola in free beta fino al ${AGRICOLA_BETA_END_LABEL}: apri agricola.adekro.com`}
+          >
+            Agricola free beta · fino al {AGRICOLA_BETA_END_LABEL}
+          </a>
+          <h1 id="hero-title">
+            Gestionali su misura per PMI, aziende agricole e maneggi.
+          </h1>
+          <p>
+            Sviluppiamo gestionali, app web e app mobile sul tuo modo di lavorare. Tu controlli dati, attività e persone.
+          </p>
+          <div className="cta-row">
+            <Link href="/prodotti" className="btn btn-primary">
+              Esplora i prodotti
+            </Link>
+            <Link href="/contatti" className="btn btn-secondary">
+              Parliamo del tuo progetto
+            </Link>
           </div>
         </div>
+        <HeroCarousel />
       </section>
 
       <section className="section section-accent" aria-labelledby="agricola-beta">
@@ -233,14 +197,11 @@ export default function Home() {
             <span className="sheet-tab">Free beta · fino al {AGRICOLA_BETA_END_LABEL}</span>
             <div className="section-header">
               <h2 id="agricola-beta">
-                Agricola è in free beta: provala gratis fino al{" "}
+                Prova Agricola gratis fino al{" "}
                 {AGRICOLA_BETA_END_LABEL}.
               </h2>
               <p className="section-lead">
-                Terreni, particelle, mappe satellitari Copernicus con indici
-                NDVI, mappa catastale e quaderno di campagna in un unico
-                gestionale. Registrati ora: in fase di registrazione trovi già
-                il coupon per l&apos;abbonamento Pro.
+                Gestisci terreni, particelle e quaderno di campagna. Consulta la mappa catastale e gli indici NDVI da satellite Copernicus. Registrati e ricevi subito il coupon per l&apos;abbonamento Pro.
               </p>
             </div>
             <div className="cta-row">
@@ -268,11 +229,9 @@ export default function Home() {
           <div className="product-category-group product-category-group-professional">
             <DimensionLine count={productsIn(professionalSlugs).length} />
             <div className="product-category-heading">
-              <h3>Gestionali per maneggi e aziende agricole.</h3>
+              <h3>Gestisci il tuo maneggio o la tua azienda agricola.</h3>
               <p>
-                Gestionali affidabili per maneggi e aziende agricole, oppure
-                costruiti su misura insieme ai nostri esperti quando le tue
-                esigenze sono uniche.
+                Scegli un gestionale pronto. Se hai esigenze diverse, lo costruiamo con te.
               </p>
             </div>
             <div className="product-grid product-grid-featured">
@@ -293,8 +252,8 @@ export default function Home() {
           <div className="product-category-group product-category-group-events">
             <DimensionLine count={productsIn(eventSlugs).length} />
             <div className="product-category-heading">
-              <h2>App per organizzare il matrimonio.</h2>
-              <p>Invitati, budget e fornitori in un unico spazio.</p>
+              <h2>Organizza il tuo matrimonio.</h2>
+              <p>Segui invitati, budget e fornitori in un solo posto.</p>
             </div>
             <div className="product-grid">
               {productsIn(eventSlugs).map((product) => (
@@ -313,13 +272,11 @@ export default function Home() {
         <div className="container">
           <div className="operational-grid">
             <div>
-              <h2>Gestionali, app e automazioni su misura per le PMI.</h2>
+              <h2>Gestionali, app e automazioni su misura per la tua PMI.</h2>
             </div>
             <div className="operational-copy">
               <p>
-                Progettiamo software gestionali, app web e mobile, automazioni e
-                integrazioni API su misura per organizzare processi, dati e
-                persone nella tua attività.
+                Raccontaci come lavori. Progettiamo il software gestionale, le app e le integrazioni API che ti servono.
               </p>
               <Link href="/contatti" className="btn btn-primary">
                 Richiedi un preventivo
@@ -329,22 +286,19 @@ export default function Home() {
               <li>
                 <h3>Gestionali su misura</h3>
                 <p>
-                  Organizza dati, attività e persone in un unico flusso
-                  operativo.
+                  Riunisci dati, attività e persone in un solo flusso.
                 </p>
               </li>
               <li>
                 <h3>Web app e app mobile</h3>
                 <p>
-                  Porta processi e servizi dove servono, dal browser allo
-                  smartphone.
+                  Lavora da browser e da smartphone.
                 </p>
               </li>
               <li>
                 <h3>Automazioni e integrazioni API</h3>
                 <p>
-                  Riduci i passaggi manuali e fai dialogare i sistemi già
-                  presenti in azienda.
+                  Elimina i passaggi manuali. Collega i sistemi che usi già.
                 </p>
               </li>
             </ul>

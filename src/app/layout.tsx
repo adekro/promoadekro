@@ -138,13 +138,10 @@ export default function RootLayout({
           <div className="container footer-grid">
             <div className="footer-intro">
               <h2>
-                Dal sito al software operativo, con una direzione progettuale
-                chiara.
+                Ti seguiamo dal sito web al software gestionale.
               </h2>
               <p>
-                Affianchiamo le PMI nella costruzione di strumenti digitali più
-                utili, leggibili e sostenibili: presenza online, processi
-                interni, prodotti e automazioni.
+                Costruiamo il tuo sito, il tuo gestionale e le tue automazioni.
               </p>
             </div>
             <div className="footer-columns">
@@ -169,8 +166,7 @@ export default function RootLayout({
                 <h3>Contatto diretto</h3>
                 <Link href="mailto:info@adekro.com">info@adekro.com</Link>
                 <p>
-                  Confronto iniziale su obiettivi, flussi e priorità del
-                  progetto.
+                  Scrivici: partiamo dai tuoi obiettivi e dalle tue priorità.
                 </p>
                 <div className="cta-row footer-cta-row">
                   <Link href="/contatti" className="btn btn-primary">
@@ -182,8 +178,7 @@ export default function RootLayout({
             <div className="footer-bottom">
               <div className="footer-company">
                 <p>
-                  {LEGAL.name} - Soluzioni informatiche per piccole e medie
-                  imprese.
+                  {LEGAL.name} - Sviluppiamo software per piccole e medie imprese.
                 </p>
                 <p>
                   Sede: {LEGAL.address} · C.F. {LEGAL.fiscalCode} ·{" "}
