@@ -1808,3 +1808,202 @@ ul {
 .catalog-index img {
   width: 88px;
 }
+
+/* Chi siamo: claim and drawing title block, four phases on navy, fit list. */
+.about-hero {
+  padding: 5rem 0;
+}
+
+.about-hero-grid,
+.about-fit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.about-hero header {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.about-hero h1 {
+  color: var(--text-main);
+  font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.about-hero header p {
+  max-width: 54ch;
+  color: var(--text-muted);
+  font-size: clamp(1.02rem, 1.7vw, 1.15rem);
+}
+
+.title-block {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--text-main);
+  background: var(--text-main);
+  box-shadow: var(--shadow-plate);
+}
+
+.title-block > div {
+  padding: 1.2rem;
+  background: var(--bg-surface);
+}
+
+.title-block .title-block-wide {
+  grid-column: 1 / -1;
+  padding: 1.8rem 1.2rem;
+  background: var(--bg-strong);
+}
+
+.title-block dt {
+  margin-bottom: 0.4rem;
+  color: var(--brand-ink);
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title-block dd {
+  color: var(--text-main);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.title-block-wide dt {
+  color: var(--gold-light);
+}
+
+.title-block .title-block-name {
+  color: var(--text-light);
+  font-family: var(--font-merriweather), Georgia, serif;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+}
+
+.title-block dd a {
+  display: block;
+  padding: 0.6rem 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.about-method {
+  padding: 5rem 0;
+  background: var(--bg-strong);
+  color: var(--text-light);
+}
+
+.about-method h2,
+.about-fit h2 {
+  font-size: clamp(1.9rem, 3.4vw, 3rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.about-method h2 {
+  max-width: 22ch;
+  margin-bottom: 2.4rem;
+  color: var(--text-light);
+}
+
+.about-method .dimension-line {
+  color: var(--gold-light);
+}
+
+.about-method .dimension-line-rule {
+  --dimension-ink: var(--gold-light);
+}
+
+.about-phases {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+}
+
+.about-phases li {
+  display: grid;
+  align-content: start;
+  gap: 0.8rem;
+  padding: 1.4rem 1.4rem 0;
+  border-left: 1px solid rgba(241, 209, 143, 0.35);
+}
+
+.about-phases span {
+  color: var(--gold-light);
+  font-size: var(--text-label);
+  font-weight: 700;
+}
+
+.about-phases h3 {
+  font-family: var(--font-merriweather), Georgia, serif;
+  font-size: 1.25rem;
+}
+
+.about-phases p {
+  color: rgba(248, 247, 241, 0.78);
+}
+
+.about-method *:focus-visible,
+.title-block-wide *:focus-visible {
+  outline-color: var(--gold-light);
+}
+
+.about-fit {
+  padding: 5rem 0;
+}
+
+.about-fit-grid {
+  align-items: start;
+}
+
+.about-fit-grid > div {
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+}
+
+.about-fit h2 {
+  color: var(--text-main);
+}
+
+.about-fit ul {
+  border-top: 1px solid var(--text-main);
+  list-style: none;
+}
+
+.about-fit li {
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 1.15rem;
+}
+
+@media (max-width: 900px) {
+  .about-hero,
+  .about-method,
+  .about-fit {
+    padding: 3rem 0;
+  }
+
+  .about-hero-grid,
+  .about-fit-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.2rem;
+  }
+
+  .about-phases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-phases,
+  .title-block {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

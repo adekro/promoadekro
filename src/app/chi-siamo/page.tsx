@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { LEGAL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Sviluppo Software e Programmazione per PMI",
@@ -19,96 +20,122 @@ export const metadata: Metadata = {
   },
 };
 
+const phases = [
+  {
+    title: "Analisi del contesto",
+    text: "Guardiamo gli strumenti che usi, dove il lavoro si inceppa, gli obiettivi e le priorità del team.",
+  },
+  {
+    title: "Progettazione",
+    text: "Disegniamo schermate, flussi e contenuti che chi lavora ogni giorno capisce e usa con facilità.",
+  },
+  {
+    title: "Integrazione",
+    text: "Colleghiamo il software ai tuoi processi e agli strumenti che hai già, senza complicarli.",
+  },
+  {
+    title: "Crescita nel tempo",
+    text: "Partiamo da una base stabile e aggiungiamo funzioni e automazioni quando ti servono.",
+  },
+];
+
+const reasons = [
+  "Ti serve un sito o un software che parli la lingua della tua impresa.",
+  "Vuoi ridurre attività manuali, fogli sparsi e passaggi poco controllati.",
+  "Cerchi un partner tecnico che spieghi scelte e priorità in modo semplice.",
+  "Vuoi far crescere il progetto per gradi, senza ripartire ogni volta da zero.",
+];
+
 export default function ChiSiamoPage() {
   return (
     <>
-      <section className="section">
-        <div className="container">
-          <div className="section-shell">
-            <div className="section-header">
-              <h1>Sviluppo software e programmazione per imprese che vogliono lavorare meglio</h1>
-              <p className="section-lead">
-                Adekro sviluppa software su misura, gestionali, app web e mobile,
-                automazioni e integrazioni per PMI che vogliono migliorare organizzazione
-                interna, presenza online e qualità del servizio. Lavoriamo con un approccio
-                concreto: ascolto, programmazione solida e strumenti utili nel quotidiano.
-              </p>
-            </div>
-            <div className="stats-grid">
-              <article className="stat-card">
-                <span className="stat-value">Pratico</span>
-                <p className="kpi-label">Partiamo dai processi reali e non da soluzioni preconfezionate.</p>
-              </article>
-              <article className="stat-card">
-                <span className="stat-value">Chiaro</span>
-                <p className="kpi-label">Traduciamo esigenze tecniche in percorsi comprensibili e misurabili.</p>
-              </article>
-              <article className="stat-card">
-                <span className="stat-value">Scalabile</span>
-                <p className="kpi-label">Costruiamo basi che possono evolvere insieme al business.</p>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-soft">
-        <div className="container">
-          <div className="section-shell">
-            <div className="section-header">
-              <h2>Prima mettiamo a fuoco il problema, poi costruiamo la soluzione</h2>
-            </div>
-            <div className="cards">
-              <article className="card">
-                <h3>Analisi del contesto</h3>
-                <p>
-                  Studiamo strumenti già in uso, frizioni operative, obiettivi commerciali e priorità del team per evitare progetti astratti.
-                </p>
-              </article>
-              <article className="card">
-                <h3>Progettazione orientata all&apos;adozione</h3>
-                <p>
-                  Disegniamo interfacce, flussi e contenuti che possano essere compresi e usati con facilità da chi lavora ogni giorno.
-                </p>
-              </article>
-              <article className="card">
-                <h3>Integrazione con il lavoro reale</h3>
-                <p>
-                  Le nostre soluzioni dialogano con i processi aziendali e con gli strumenti esistenti, senza creare complessità extra.
-                </p>
-              </article>
-              <article className="card">
-                <h3>Crescita nel tempo</h3>
-                <p>
-                  Progettiamo basi stabili che possono essere estese con nuove funzioni, automazioni e miglioramenti progressivi.
-                </p>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <div className="section-shell">
-            <div className="section-header">
-              <h2>Ci scegli se cerchi un interlocutore che unisce business e sviluppo</h2>
-            </div>
-            <ul className="feature-list">
-              <li>Hai bisogno di un sito o di un software che parli il linguaggio della tua impresa.</li>
-              <li>Vuoi ridurre attività manuali, fogli sparsi e passaggi poco controllati.</li>
-              <li>Cerchi un partner tecnico che sappia spiegare scelte e priorità in modo semplice.</li>
-              <li>Vuoi far crescere gradualmente il progetto senza dover ripartire ogni volta da zero.</li>
-            </ul>
+      <section className="about-hero" aria-labelledby="about-title">
+        <div className="container about-hero-grid">
+          <header>
+            <h1 id="about-title">
+              Sviluppiamo software su misura per come lavori davvero.
+            </h1>
+            <p>
+              Adekro realizza gestionali, app web e mobile, automazioni e
+              integrazioni per le PMI. Ascoltiamo, traduciamo le esigenze in un
+              percorso chiaro e misurabile e programmiamo strumenti utili ogni
+              giorno.
+            </p>
             <div className="cta-row">
-              <Link href="/prodotti" className="btn btn-secondary">
-                Esplora le soluzioni
-              </Link>
               <Link href="/contatti" className="btn btn-primary">
                 Parliamo del tuo progetto
               </Link>
+              <Link href="/prodotti" className="btn btn-secondary">
+                Esplora le soluzioni
+              </Link>
             </div>
+          </header>
+          <dl className="title-block">
+            <div className="title-block-wide">
+              <dt>Studio</dt>
+              <dd className="title-block-name">{LEGAL.name}</dd>
+            </div>
+            <div>
+              <dt>Sede</dt>
+              <dd>Voghera (PV)</dd>
+            </div>
+            <div>
+              <dt>Per chi</dt>
+              <dd>PMI, aziende agricole, maneggi</dd>
+            </div>
+            <div>
+              <dt>Prodotti</dt>
+              <dd>
+                <Link href="/prodotti/agricola">Agricola</Link>
+                <Link href="/prodotti/horsehouse">HorseHouse</Link>
+              </dd>
+            </div>
+            <div>
+              <dt>Contatto</dt>
+              <dd>
+                <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section className="about-method" aria-labelledby="about-method-title">
+        <div className="container">
+          <h2 id="about-method-title">
+            Prima capiamo il problema, poi costruiamo la soluzione.
+          </h2>
+          <div className="dimension-line" aria-hidden="true">
+            <span className="dimension-line-rule dimension-line-rule-start" />
+            <span className="dimension-line-value">{phases.length} fasi</span>
+            <span className="dimension-line-rule dimension-line-rule-end" />
           </div>
+          <ol className="about-phases">
+            {phases.map((phase, i) => (
+              <li key={phase.title}>
+                <span aria-hidden="true">0{i + 1}</span>
+                <h3>{phase.title}</h3>
+                <p>{phase.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="about-fit" aria-labelledby="about-fit-title">
+        <div className="container about-fit-grid">
+          <div>
+            <h2 id="about-fit-title">Siamo la scelta giusta se:</h2>
+            <p>Uniamo le esigenze della tua attività allo sviluppo.</p>
+            <Link href="/contatti" className="btn btn-primary">
+              Raccontaci il tuo caso
+            </Link>
+          </div>
+          <ul>
+            {reasons.map((reason) => (
+              <li key={reason}>{reason}</li>
+            ))}
+          </ul>
         </div>
       </section>
     </>
