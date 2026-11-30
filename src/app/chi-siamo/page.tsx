@@ -101,16 +101,18 @@ export default function ChiSiamoPage() {
       </section>
 
       <section className="about-method" aria-labelledby="about-method-title">
-        <div className="container">
-          <h2 id="about-method-title">
-            Prima capiamo il problema, poi costruiamo la soluzione.
-          </h2>
-          <div className="dimension-line" aria-hidden="true">
-            <span className="dimension-line-rule dimension-line-rule-start" />
-            <span className="dimension-line-value">{phases.length} fasi</span>
-            <span className="dimension-line-rule dimension-line-rule-end" />
+        <div className="container about-method-grid">
+          <div className="about-method-heading">
+            <h2 id="about-method-title">
+              Prima capiamo il problema, poi costruiamo la soluzione.
+            </h2>
+            <div className="dimension-line" aria-hidden="true">
+              <span className="dimension-line-rule dimension-line-rule-start" />
+              <span className="dimension-line-value">{phases.length} fasi</span>
+              <span className="dimension-line-rule dimension-line-rule-end" />
+            </div>
           </div>
-          <ol className="about-phases">
+          <ol className="about-track">
             {phases.map((phase, i) => (
               <li key={phase.title}>
                 <span aria-hidden="true">0{i + 1}</span>

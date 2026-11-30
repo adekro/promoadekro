@@ -1905,13 +1905,26 @@ ul {
   text-wrap: balance;
 }
 
+.about-method-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.about-method-heading {
+  position: sticky;
+  top: 8rem;
+  display: grid;
+  gap: 1.8rem;
+}
+
 .about-method h2 {
-  max-width: 22ch;
-  margin-bottom: 2.4rem;
   color: var(--text-light);
 }
 
 .about-method .dimension-line {
+  margin: 0;
   color: var(--gold-light);
 }
 
@@ -1919,32 +1932,53 @@ ul {
   --dimension-ink: var(--gold-light);
 }
 
-.about-phases {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+/* Process track: square nodes joined by one line, read top to bottom. */
+.about-track {
   list-style: none;
 }
 
-.about-phases li {
+.about-track li {
+  position: relative;
   display: grid;
-  align-content: start;
-  gap: 0.8rem;
-  padding: 1.4rem 1.4rem 0;
-  border-left: 1px solid rgba(241, 209, 143, 0.35);
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  column-gap: 1.5rem;
+  padding-bottom: 2.8rem;
 }
 
-.about-phases span {
+.about-track li:last-child {
+  padding-bottom: 0;
+}
+
+.about-track li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 3.5rem;
+  bottom: 0;
+  left: 1.75rem;
+  width: 1px;
+  background: rgba(241, 209, 143, 0.45);
+}
+
+.about-track span {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px solid var(--gold-light);
   color: var(--gold-light);
-  font-size: var(--text-label);
   font-weight: 700;
 }
 
-.about-phases h3 {
+.about-track h3 {
   font-family: var(--font-merriweather), Georgia, serif;
-  font-size: 1.25rem;
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  line-height: 1.25;
+  margin-bottom: 0.5rem;
 }
 
-.about-phases p {
+.about-track p {
+  max-width: 46ch;
   color: rgba(248, 247, 241, 0.78);
 }
 
@@ -1989,20 +2023,19 @@ ul {
     padding: 3rem 0;
   }
 
+  .about-method-heading {
+    position: static;
+  }
+
   .about-hero-grid,
+  .about-method-grid,
   .about-fit-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 2.2rem;
   }
-
-  .about-phases {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 2rem;
-  }
 }
 
 @media (max-width: 640px) {
-  .about-phases,
   .title-block {
     grid-template-columns: minmax(0, 1fr);
   }
