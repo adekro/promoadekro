@@ -6,7 +6,7 @@
 
 Claude Code deve applicare rigidamente l'identità visiva "Drafting Studio" di Adekro su ogni componente generato:
 
-- **Superfici:** Sfondo principale su Warm Ivory (`#fbf9f4`). Usa Deep Navy Plate (`#03152f`) esclusivamente per i pannelli scuri, l'hero della home (`.hero-stage`, con carosello fotografico) e i componenti `.sheet-tab`.
+- **Superfici:** Sfondo principale su Warm Ivory (`#fbf9f4`). Usa Deep Navy Plate (`#03152f`) esclusivamente per i pannelli scuri, l'hero della home (`.hero-stage`, con tre riquadri fotografici) e i componenti `.sheet-tab`.
 - **Inchiostro Oro:** Il Brand Gold (`#c8953e`) è inchiostro di annotazione, linee di quotatura ed elementi grafici millimetrici. **Vietato** usarlo come colore di sfondo per intere sezioni o card.
 - **Tipografia Rigida:**
   - Intestazioni/Titoli: `Merriweather, Georgia, serif` (trattato come carattere da dicitura tecnica).
@@ -32,7 +32,7 @@ Ogni layout strutturato deve posizionarsi al vertice dei Core Web Vitals e della
 - **Architettura Ingegneristica:** Applica un uso maniacale della semantica HTML5 (`<main>`, `<section>`, `<article>`, `<header>`, `<footer>`). Un solo tag `<h1>` per pagina, integrato nell'Hero.
 - **Nidificazione dei Titoli:** I tag `<h2>`, `<h3>` e `<h4>` devono seguire un ordine gerarchico impeccabile senza salti (es. mai passare da `<h2>` a `<h4>`), integrando le parole chiave di Adekro in modo naturale e descrittivo.
 - **Performance & CLS Prevention:** Ogni elemento multimediale o blocco interattivo deve avere dimensioni esplicite (`width` e `height`) o aspect-ratio CSS rigidi per azzerare il Cumulative Layout Shift durante il caricamento del foglio di stile.
-- **Accessibilità Tecnica:** Assicura che i testi in oro scuro (`brand-ink: #85591a`) rispettino il contrasto WCAG minimo sui fondi Ivory. Applica attributi `aria-label` descrittivi su ogni bottone ed elemento interattivo, compresi i controlli del carosello.
+- **Accessibilità Tecnica:** Assicura che i testi in oro scuro (`brand-ink: #85591a`) rispettino il contrasto WCAG minimo sui fondi Ivory. Applica attributi `aria-label` descrittivi su ogni bottone ed elemento interattivo.
 
 ---
 

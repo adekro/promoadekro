@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import HeroCarousel from "@/components/HeroCarousel";
 import { products, type Product } from "@/lib/products";
 import {
   AGRICOLA_APP_URL,
@@ -32,6 +31,31 @@ export const metadata: Metadata = {
     canonical: "/",
   },
 };
+
+// Foto CC0 (Unsplash via Wikimedia Commons), nessuna attribuzione richiesta.
+const heroChoices = [
+  {
+    title: "Azienda agricola",
+    text: `Agricola: terreni, particelle e quaderno di campagna. Gratis fino al ${AGRICOLA_BETA_END_LABEL}.`,
+    action: "Scopri Agricola",
+    href: "/prodotti/agricola",
+    image: "/hero/agricoltura.jpg",
+  },
+  {
+    title: "Maneggio",
+    text: "HorseHouse: cavalli, diete, trattamenti e allenamenti.",
+    action: "Scopri HorseHouse",
+    href: "/prodotti/horsehouse",
+    image: "/hero/maneggio.jpg",
+  },
+  {
+    title: "Altra impresa",
+    text: "Gestionale, app web o mobile costruiti sul tuo modo di lavorare.",
+    action: "Parlaci del tuo progetto",
+    href: "/contatti",
+    image: "/hero/officina.jpg",
+  },
+];
 
 const professionalSlugs = ["horsehouse", "agricola", "gestionali-su-misura"];
 const eventSlugs = ["siplanner"];
@@ -163,32 +187,37 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
       />
       <section className="hero-stage" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <a
-            href={AGRICOLA_APP_URL}
-            target="_blank"
-            rel="noopener"
-            className="sheet-tab sheet-tab-inline hero-beta-tab"
-            aria-label={`Agricola in free beta fino al ${AGRICOLA_BETA_END_LABEL}: apri agricola.adekro.com`}
-          >
-            Agricola free beta · fino al {AGRICOLA_BETA_END_LABEL}
-          </a>
-          <h1 id="hero-title">
-            Gestionali su misura per PMI, aziende agricole e maneggi.
-          </h1>
-          <p>
-            Sviluppiamo gestionali, app web e app mobile sul tuo modo di lavorare. Tu controlli dati, attività e persone.
-          </p>
-          <div className="cta-row">
-            <Link href="/prodotti" className="btn btn-primary">
-              Esplora i prodotti
-            </Link>
-            <Link href="/contatti" className="btn btn-secondary">
-              Parliamo del tuo progetto
-            </Link>
-          </div>
+        <div className="container">
+          <header className="hero-intro">
+            <h1 id="hero-title">Software gestionale per la tua attività.</h1>
+            <p>
+              Scegli il tuo caso. Hai un gestionale già pronto, oppure lo
+              costruiamo su misura con te.
+            </p>
+          </header>
+          <ul className="hero-choices">
+            {heroChoices.map((choice, i) => (
+              <li key={choice.href}>
+                <Link href={choice.href} className="hero-choice">
+                  <Image
+                    src={choice.image}
+                    alt=""
+                    width={720}
+                    height={450}
+                    sizes="(max-width: 900px) 100vw, 360px"
+                    loading="eager"
+                    fetchPriority={i === 0 ? "high" : "auto"}
+                  />
+                  <h2>{choice.title}</h2>
+                  <p>{choice.text}</p>
+                  <span className="hero-choice-action">
+                    {choice.action} <b aria-hidden="true">&rarr;</b>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-        <HeroCarousel />
       </section>
 
       <section className="section section-accent" aria-labelledby="agricola-beta">
