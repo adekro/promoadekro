@@ -27,28 +27,6 @@ export const metadata: Metadata = {
   },
   description:
     "Adekro sviluppa software su misura, gestionali, app web e mobile, siti web, automazioni e integrazioni API per PMI.",
-  keywords: [
-    "sviluppo software",
-    "sviluppo software PMI",
-    "software su misura",
-    "azienda sviluppo software",
-    "programmazione software",
-    "sviluppo applicazioni web",
-    "sviluppo app mobile",
-    "software gestionale",
-    "siti web aziendali",
-    "gestionali su misura",
-    "app personalizzate",
-    "automazioni aziendali",
-    "integrazioni API",
-    "trasformazione digitale PMI",
-    "app asta cio",
-    "gestionale agricolo",
-    "software gestione azienda agricola",
-    "gestionale maneggio",
-    "software gestione cavalli",
-    "Adekro",
-  ],
   openGraph: {
     title: "Software su Misura e Gestionali per PMI | Adekro",
     description:
@@ -63,9 +41,6 @@ export const metadata: Metadata = {
     title: "Software su Misura e Gestionali per PMI | Adekro",
     description:
       "Gestionali su misura per PMI, aziende agricole e maneggi, app web e mobile, automazioni e integrazioni API. Parlaci del tuo progetto: scrivi ad Adekro.",
-  },
-  alternates: {
-    canonical: "/",
   },
   robots: {
     index: true,
@@ -86,6 +61,13 @@ export default function RootLayout({
     url: SITE_URL,
     logo: `${SITE_URL}/logo-web.png`,
     email: "info@adekro.com",
+    description:
+      "Sviluppo di software su misura, gestionali, app web e mobile, automazioni e integrazioni API per PMI italiane.",
+    founder: { "@id": `${SITE_URL}/#emanuele-croce` },
+    areaServed: [
+      { "@type": "Country", name: "Italia" },
+      { "@type": "AdministrativeArea", name: "Lombardia" },
+    ],
     address: {
       "@type": "PostalAddress",
       streetAddress: "Via F.lli Rosselli 84",
@@ -94,6 +76,36 @@ export default function RootLayout({
       addressRegion: "PV",
       addressCountry: "IT",
     },
+  };
+
+  const founderSchema = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${SITE_URL}/#emanuele-croce`,
+    name: "Emanuele Croce",
+    jobTitle: "Fondatore e sviluppatore software",
+    worksFor: { "@type": "Organization", name: "Adekro", url: SITE_URL },
+  };
+  const localBusinessSchema = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": `${SITE_URL}/#studio`,
+    name: "Adekro",
+    url: SITE_URL,
+    image: `${SITE_URL}/logo-web.png`,
+    email: "info@adekro.com",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Via F.lli Rosselli 84",
+      postalCode: "27058",
+      addressLocality: "Voghera",
+      addressRegion: "PV",
+      addressCountry: "IT",
+    },
+    areaServed: [
+      { "@type": "AdministrativeArea", name: "Lombardia" },
+      { "@type": "Country", name: "Italia" },
+    ],
   };
 
   return (
@@ -106,6 +118,16 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(organizationSchema),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(founderSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(localBusinessSchema),
           }}
         />
         <a href="#main-content" className="skip-to-content">

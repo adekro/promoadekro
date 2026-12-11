@@ -89,6 +89,20 @@ export default async function ProductPage({ params }: ProductPageProps) {
           description: product.longDescription,
           url: `${SITE_URL}/prodotti/${product.slug}`,
           keywords: product.seoKeywords.join(", "),
+          ...(product.slug === "agricola"
+            ? {
+                offers: {
+                  "@type": "Offer",
+                  price: "0",
+                  priceCurrency: "EUR",
+                  availability: "https://schema.org/InStock",
+                  priceValidUntil: "2027-01-15",
+                  url: AGRICOLA_APP_URL,
+                  description:
+                    "Free beta fino al 15 gennaio 2027, poi abbonamento Pro.",
+                },
+              }
+            : {}),
         };
   const faqSchema = {
     "@context": "https://schema.org",

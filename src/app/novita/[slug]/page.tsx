@@ -66,8 +66,12 @@ export default async function NewsDetailPage({ params }: NewsPageProps) {
     description: item.summary,
     datePublished: item.date,
     dateModified: item.date,
-    author: { "@type": "Organization", name: "Adekro" },
-    publisher: { "@type": "Organization", name: "Adekro" },
+    author: {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#emanuele-croce`,
+      name: "Emanuele Croce",
+    },
+    publisher: { "@type": "Organization", name: "Adekro", url: SITE_URL },
     mainEntityOfPage: `${SITE_URL}/novita/${item.slug}`,
     ...(item.source ? { citation: item.source.url } : {}),
   };
